@@ -1,0 +1,114 @@
+/* Ensure global box-sizing */
+* {
+    box-sizing: border-box;
+}
+
+#whyQResto-Area {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 100px;
+    height: auto;
+    justify-content: center;
+    gap: 35px;
+    margin-top: 50px;
+    flex-wrap: wrap;
+}
+#whyQResto-Area .Answers-contents {
+    height: auto;
+    width: 18%;
+    background-color: rgba(255, 187, 61, 0.781);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease-in;
+    padding: 20px;
+}
+#whyQRestoHeading {
+    text-align: center;
+    filter: drop-shadow(3px 3px 3px rgb(94, 89, 89));
+    font-size: 50px;
+    font-weight: lighter;
+}
+#whyQResto-Area .Answers-contents p {
+    text-align: center;
+    font-size: 20px;
+    padding-left: 20px;
+    padding-right: 20px;
+    font-weight: 100;
+    color: rgb(54, 54, 54);
+}
+#whyQResto-Area .Answers-contents h2 {
+    color: rgb(0, 98, 98);
+}
+#whyQResto-Area .Answers-contents i {
+    font-size: 50px;
+}
+#whyQResto-Area .Answers-contents:hover {
+    box-shadow: 0px 5px 15px teal;
+    transform: scale(1.05);
+    transform-origin: center;
+}
+
+/* Responsive Design .............................................*/
+@media (max-width: 1200px) {
+    #whyQResto-Area .Answers-contents {
+        max-width: 23%;
+    }
+}
+
+@media (max-width: 992px) {
+    #whyQResto-Area .Answers-contents {
+        max-width: 80%;
+    }
+}
+
+@media (max-width: 768px) {
+    #whyQResto-Area {
+        flex-wrap: wrap;
+    }
+    #whyQResto-Area .Answers-contents {
+        max-width: 80%;
+    }
+    #whyQRestoHeading {
+        font-size: 40px;
+    }
+    #whyQResto-Area .Answers-contents p {
+        font-size: 18px;
+    }
+    #whyQResto-Area .Answers-contents h2 {
+        font-size: 30px;
+    }
+    #whyQResto-Area .Answers-contents i {
+        font-size: 45px;
+    }
+}
+
+@media (max-width: 576px) {
+    #whyQResto-Area {
+        flex-direction: column;
+        justify-content: space-evenly;
+        align-items: center;
+    }
+    #whyQResto-Area .Answers-contents {
+        width: 100% !important; /* Make it full width */
+        height: auto;
+        margin-bottom: 20px;
+        align-self: center;
+        padding: 15px;
+    }
+    #whyQRestoHeading {
+        font-size: 35px;
+    }
+    #whyQResto-Area .Answers-contents p {
+        font-size: 16px;
+    }
+    #whyQResto-Area .Answers-contents h2 {
+        font-size: 25px;
+    }
+    #whyQResto-Area .Answers-contents i {
+        font-size: 40px;
+    }
+}
