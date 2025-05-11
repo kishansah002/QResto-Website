@@ -1,0 +1,224 @@
+#benefit-Area {
+    margin: 0;
+    padding: 0;
+    margin-top: auto;
+    height: 800px;
+    width: 100%;
+    background-color: whitesmoke;
+    display: flex;
+    justify-content: center;
+}
+
+#benefit-Area #leftColumn,
+#rightColumn {
+    margin-top: 20px;
+    height: 80%;
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    transition: transform 1s ease-in-out, opacity 0.5s;
+    opacity: 0;
+    /* Initially hide products */
+    transform: translateX(-60%);
+    align-self: center;
+}
+
+#benefit-Area #rightColumn {
+    right: 10%;
+    transform: translateX(60%);
+}
+
+#benefit-Area #leftColumn {
+    left: 10%;
+}
+
+#benefitHeading {
+    text-align: center;
+    filter: drop-shadow(2px 2px 2px rgb(94, 89, 89));
+}
+
+#benefitSubHeading {
+    text-align: center;
+    color: teal;
+}
+
+#benefit-Area .benefits {
+    height: 30%;
+    width: 95%;
+    align-self: center;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+#leftColumn .benefits {
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: center;
+}
+
+#benefit-Area .benefits img {
+    height: 100%;
+    width: auto;
+    margin-bottom: 10px;
+}
+
+#benefit-Area .benefits .benefitNameDes {
+    height: 95%;
+    width: 100%;
+    text-align: center;
+    font-size: 1.2em;
+}
+
+.benefitName {
+    color: rgb(255, 149, 0);
+}
+
+#benefit-Area #rightColumn.appear,
+#benefit-Area #leftColumn.appear {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 480px) {
+    #benefit-Area {
+        margin: 0;
+        padding: 0;
+        margin-top: auto;
+        height: auto;
+        /* Adjusted for better responsiveness */
+        width: 100%;
+        background-color: whitesmoke;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #benefit-Area #leftColumn,
+    #rightColumn {
+        width: 95%;
+    }
+    #benefit-Area .benefits img {
+        height: 100px;
+    }
+    #benefit-Area .benefits {
+        flex-wrap: wrap;
+    }
+    .benefitNameDes {
+        font-size: 1em;
+    }
+    #benefit-Area .benefits .benefitNameDes {
+        font-size: small;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 767px) {
+    #benefit-Area {
+        margin: 0;
+        padding: 0;
+        margin-top: auto;
+        min-height: 100vh;
+        /* Adjusted for better responsiveness */
+        width: 100%;
+        background-color: whitesmoke;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #benefit-Area #leftColumn,
+    #rightColumn {
+        width: 85%;
+    }
+
+    #benefit-Area .benefits img {
+        height: 100px;
+    }
+
+    .benefitNameDes {
+        font-size: 1.1em;
+    }
+    #benefit-Area .benefits {
+        flex-wrap: wrap;
+    }
+    #benefit-Area .benefits .benefitNameDes {
+        font-size: small;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    #benefit-Area {
+        margin: 0;
+        padding: 0;
+        margin-top: auto;
+        min-height: 100vh;
+        /* Adjusted for better responsiveness */
+        width: 100%;
+        background-color: whitesmoke;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+    }
+    #benefit-Area .benefits {
+        /* flex-wrap: wrap; */
+        height: 25%;
+    }
+    #benefit-Area .benefits .benefitNameDes {
+        font-size: small;
+    }
+    #benefit-Area #leftColumn,
+    #rightColumn {
+        flex-direction: column;
+        height: 80%;
+        width: 45%;
+    }
+
+    #benefit-Area .benefits img {
+        height: 200px;
+    }
+
+    .benefitNameDes {
+        font-size: large;
+        align-self: center;
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1440px) {
+
+    #benefit-Area #leftColumn,
+    #rightColumn {
+        height: 80%;
+        width: 40%;
+    }
+
+    #benefit-Area .benefits img {
+        height: 100px;
+    }
+
+    .benefitNameDes {
+        font-size: 1.3em;
+    }
+}
+
+/* @media (min-width: 1441px) {
+
+    #benefit-Area #leftColumn,
+    #rightColumn {
+        height: 80%;
+        width: 35%;
+    }
+
+    #benefit-Area .benefits img {
+        height: 120px;
+    }
+
+    .benefitNameDes {
+        font-size: 1.4em;
+    }
+} */
