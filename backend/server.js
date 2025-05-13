@@ -12,7 +12,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Database connection
 const db = mysql.createConnection({
-  host: 'localhost',
+  host: 'srv664.hstgr.io',
   user: 'u327747537_qrestoUser',
   password: 'Qrestosql@02',
   database: 'u327747537_qrestodatabase',
