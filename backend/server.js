@@ -3,7 +3,7 @@ const mysql = require('mysql2');
 const cors = require('cors');
 
 const app = express();
-const port = 3001;
+const port = 3306;
 
 // Middleware
 app.use(cors());
@@ -16,7 +16,7 @@ const db = mysql.createConnection({
   user: 'u327747537_qrestoUser',
   password: 'Qrestosql@02',
   database: 'u327747537_qrestodatabase',
-  port: 3001
+  port: 3306
 });
 
 db.connect(err => {
