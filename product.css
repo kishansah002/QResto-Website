@@ -3,50 +3,49 @@
     flex-direction: row;
     justify-content: space-evenly;
     margin: 0;
-    padding: 0;
-    background-color: #98989866;
-    height: 700px; /* Adjust height for responsiveness */
+    padding: 20px 40px;
+    background-color: #f8f9fa;
+    min-height: 700px;
     margin-bottom: 100px;
-    flex-wrap: wrap; /* Added for responsive wrapping */
+    flex-wrap: wrap;
+    gap: 30px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 #products .product {
-    height: 85%;
-    width: 25%;
-    box-shadow: 0px 5px 10px green;
-    align-self: center;
-    background-color: white;
-    border-radius: 20px;
+    height: auto;
+    width: 23%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    /* background-color: hsl(60, 38%, 97%); */
+    background-image: url(Graphics/Cream\ and\ White\ Watercolor\ Background\ Document\ A4_20250511_143008_0000.png);
+    background-size: cover;
+    border-radius: 15px;
     display: flex;
     flex-direction: column;
-    margin-bottom: 20px; /* Added margin for spacing */
-    transition: background-color 0.5s ease, color 0.5s ease, transform 1s ease;
-    opacity: 0; /* Initially hide products */
-    transform: translateX(0); /* Initial transform state */
+    margin-bottom: 20px;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    opacity: 0;
+    transform: translateY(20px);
+    padding: 20px;
 }
-
-#products .product.one {
-    transform: translateX(-60%); /* Start from the left */
+#products .product-one{
+    border: 5px solid green;
+    border-radius: 5px;
+    box-shadow: 0 10px 10px green;
 }
-
-#products .product.two {
-    transform: translateY(60%); /* Start from the bottom */
-}
-
-#products .product.three {
-    transform: translateX(60%); /* Start from the right */
-}
-
 #products .product.appear {
     opacity: 1;
-    transform: translateX(0) scale(1); /* Ensure it appears and scales correctly */
+    transform: translateY(0) scale(1);
 }
 
 #products .product:hover {
-    background-color: orange;
+    background-image: none;
+    background-color:  orange;
     color: white;
-    box-shadow: 0px 3px 10px black;
-    transform: scale(1.05); /* Hover effect */
+    box-shadow: 0 8px 20px rgba(255, 102, 0, 0.6);
+    transform: scale(1.05);
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 #products .product:hover h1,
@@ -58,44 +57,62 @@
 
 #productHeading {
     text-align: center;
-    filter: drop-shadow(2px 2px 2px rgb(94, 89, 89));
-    font-size: 24px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #343a40;
+    margin-bottom: 40px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
 }
 
 #products .product h1 {
-    font-size: 31.8416px;
-    color: #212529;
+    font-size: 28px;
+    color: #2e3439;
     margin-left: 10px;
-    margin-bottom: 0;
+    margin-bottom: 10px;
     margin-top: 0;
+    font-weight: 450;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
 
 #products .product h2 {
     align-self: center;
-    margin-bottom: 10px;
-    filter: drop-shadow(2px 2px 3px rgb(50, 48, 48));
+    margin-bottom: 15px;
+    color: #6c757d;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
 }
-
+#products .product h3 {
+    align-self: center;
+    margin-bottom: 15px;
+    color: green;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+}
 #products .product p {
     margin-left: 10px;
     margin-right: 10px;
-    font-weight: lighter;
+    font-weight: 400;
     font-size: 16px;
-    color: #212529;
+    color: #495057;
+    line-height: 1.5;
 }
 
 #products .product ol {
     display: flex;
     flex-direction: column;
-    justify-content: space-evenly;
-    height: 40%;
+    justify-content: flex-start;
+    height: auto;
     width: 100%;
+    padding-left: 20px;
+    margin-top: 10px;
 }
 
 #products .product ol li {
-    color: #212529;
-    margin-left: 5px;
-    padding-left: 10px;
+    color: #495057;
+    margin-bottom: 8px;
+    position: relative;
+    padding-left: 25px;
+    font-size: 15px;
 }
 
 #products .product ol li::marker {
@@ -109,58 +126,65 @@
     font-size: 16px;
 }
 
-#product .product .status {
-    margin-bottom: 5px;
-    margin-top: 5px;
+#products .product .status {
+    margin-bottom: 10px;
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 14px;
 }
 
 #products .one .status {
     align-self: center;
-    color: rgb(0, 75, 0);
+    color: #28a745;
 }
 
-#products .two .status {
-    align-self: center;
-    color: red;
-}
-
+#products .two .status,
 #products .three .status {
     align-self: center;
-    color: red;
+    color: #dc3545;
 }
 
 #products .product .productbtn {
-    height: 7%;
+    height: 40px;
     width: 80%;
     align-self: center;
     margin-top: 25px;
     margin-bottom: 20px;
-    color: whitesmoke;
-    background-color: black;
-    font-size: large;
+    color: #ffffff;
+    background-color: #343a40;
+    font-size: 16px;
+    font-weight: 600;
     border-radius: 10px;
+    border: none;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
 }
 
-/* Responsive Design................................................................................. */
+#products .product .productbtn:hover {
+    background-color: #40474f;
+}
+
+/* Responsive Design */
 @media (max-width: 767px) {
     #products {
         flex-wrap: wrap;
-        justify-content: space-evenly;
+        justify-content: center;
         height: auto;
-        padding: 0 24px;
+        padding: 0 20px;
     }
 
     #products .product {
         width: 90%;
-        transition: background-color 0.5s ease, color 0.5s ease, transform 0.5s ease;
+        padding: 15px;
+        transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
     }
 
     #productHeading {
-        font-size: 20px;
+        font-size: 24px;
     }
 
     #products .product h1 {
-        font-size: 28px;
+        font-size: 24px;
     }
 
     #products .product p {
@@ -172,21 +196,9 @@
     }
 
     #products .product .productbtn {
-        font-size: large;
+        font-size: 16px;
         height: 40px;
         margin-bottom: 10px;
-    }
-    #products .product:hover {
-        background-color: orange;
-        color: white;
-        transform: scale(1.05);
-    }
-    
-    #products .product:hover h1,
-    #products .product:hover h2,
-    #products .product:hover p,
-    #products .product:hover li {
-        color: white;
     }
 }
 
@@ -195,18 +207,20 @@
         flex-wrap: wrap;
         justify-content: space-evenly;
         height: auto;
+        padding: 0 30px;
     }
     #products .product {
         width: 45%;
-        transition: background-color 0.5s ease, color 0.5s ease;
+        padding: 20px;
+        transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     #productHeading {
-        font-size: 22px;
+        font-size: 26px;
     }
 
     #products .product h1 {
-        font-size: 30px;
+        font-size: 26px;
     }
 
     #products .product p {
@@ -214,21 +228,9 @@
     }
 
     #products .product .productbtn {
-        font-size: large;
+        font-size: 16px;
         height: 40px;
         margin-bottom: 10px;
-    }
-    #products .product:hover {
-        background-color: orange;
-        color: white;
-        transform: scale(1.05);
-    }
-    
-    #products .product:hover h1,
-    #products .product:hover h2,
-    #products .product:hover p,
-    #products .product:hover li {
-        color: white;
     }
 }
 
@@ -237,20 +239,22 @@
         flex-wrap: wrap;
         justify-content: space-evenly;
         height: auto;
+        padding: 0 40px;
     }
     #products .product {
         width: 30%;
-        transition: background-color 0.5s ease, color 0.5s ease;
+        padding: 20px;
+        transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     #productHeading {
-        font-size: 24px;
+        font-size: 28px;
         height: 40px;
         margin-bottom: 10px;
     }
 
     #products .product h1 {
-        font-size: 31.8416px;
+        font-size: 28px;
     }
 
     #products .product p {
@@ -258,18 +262,6 @@
     }
 
     #products .product .productbtn {
-        font-size: large;
-    }
-    #products .product:hover {
-        background-color: orange;
-        color: white;
-        transform: scale(1.05);
-    }
-    
-    #products .product:hover h1,
-    #products .product:hover h2,
-    #products .product:hover p,
-    #products .product:hover li {
-        color: white;
+        font-size: 16px;
     }
 }
