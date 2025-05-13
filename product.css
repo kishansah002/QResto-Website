@@ -13,11 +13,12 @@
 }
 
 #products .product {
+    flex-basis: calc(25% - 30px); /* Adjusted to account for gap */
     height: auto;
     width: 23%;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
     /* background-color: hsl(60, 38%, 97%); */
-    background-image: url(Graphics/Cream\ and\ White\ Watercolor\ Background\ Document\ A4_20250511_143008_0000.png);
+    background-image: url('Graphics/Cream%20and%20White%20Watercolor%20Background%20Document%20A4_20250511_143008_0000.png');
     background-size: cover;
     border-radius: 15px;
     display: flex;

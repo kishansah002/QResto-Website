@@ -13,9 +13,9 @@ app.use(express.urlencoded({ extended: true }));
 // Database connection
 const db = mysql.createConnection({
   host: 'localhost',
-  user: 'qrestoUser',
-  password: 'Qrestosql@02',
-  database: 'qrestodatabase'
+  user: 'u327747537_kishan',
+  password: 'QrestoSoftware@02',
+  database: 'u327747537_webData'
 });
 
 db.connect(err => {
