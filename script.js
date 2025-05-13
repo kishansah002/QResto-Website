@@ -212,7 +212,7 @@ document.getElementById('contactForm').addEventListener('submit', function (even
         };
 
         // Send data to backend
-        fetch('http://qresto.in/submit-inquiry', {
+        fetch('http://qresto.in:65002/submit-inquiry', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
