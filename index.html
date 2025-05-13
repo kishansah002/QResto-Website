@@ -45,7 +45,8 @@
             <div class="dropdown">
                 <i class="fa-solid fa-bars dropbtn"></i>
                 <div class="dropdown-content">
-                    <a href="#Hero-Area" style="color: rgb(212, 120, 0)" id="dropHome" onclick="navigateToSection('Hero-Area')">Home</a>
+                    <a href="#Hero-Area" style="color: rgb(212, 120, 0)" id="dropHome"
+                        onclick="navigateToSection('Hero-Area')">Home</a>
                     <a href="#products" id="dropPricing" onclick="navigateToSection('products')">Pricing</a>
                     <a href="#impLinks" id="dropAbout" onclick="navigateToSection('footer')">About Us</a>
                     <button id="contactbtn" onclick="scrollToSection('contact')">Contact Now!</button>
@@ -154,7 +155,7 @@
             <div class="product one">
                 <h2>Base Plan</h2>
                 <h1>INR 199/ month</h1>
-                <h1>INR 799/ 6month</h1>  
+                <h1>INR 799/ 6month</h1>
                 <h1>INR 1499/ Year</h1>
                 <p>Ideal for cafes looking to modernize their menu display. Customers can easily scan a QR code to view
                     the menu on their smartphones, reducing the need for physical menus and making it easier to update
@@ -249,7 +250,7 @@
                 <h2><i class="fa-solid fa-envelope"></i> QResto00@gmail.com</h2>
             </div>
             <div id="contactNowBox">
-                <form action="submit_form.php" method="post" id="contactForm">
+<form id="contactForm">
                     <label for="cafe-name">Cafe Name:</label><br>
                     <input type="text" id="cafe-name" name="cafe_name" required><br><br>
 
@@ -267,6 +268,7 @@
 
                     <input type="submit" value="Submit">
                 </form>
+                <div id="formMessage" style="color: green; font-weight: bold;"></div>
             </div>
         </section>
     </main>
@@ -289,6 +291,7 @@
         </div>
     </footer>
     <script src="script.js"></script>
+</script>
 </body>
 
 </html>

@@ -154,10 +154,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 });
-// contact now.............................................................................................................
-// form validation
 document.getElementById('contactForm').addEventListener('submit', function (event) {
-    // Prevent the default form submission
     event.preventDefault();
 
     // Get form values
@@ -202,11 +199,94 @@ document.getElementById('contactForm').addEventListener('submit', function (even
         isValid = false;
     }
 
-    // If all inputs are valid, submit the form
+    const formMessage = document.getElementById('formMessage');
+
     if (isValid) {
-        alert('Form submitted successfully!');
-        // You can uncomment the line below to actually submit the form
-        this.submit();
+        // Prepare data to send
+        const data = {
+            cafe_name: cafeName,
+            email: email,
+            phone: phone,
+            city: city,
+            message: message
+        };
+
+        // Send data to backend
+        fetch('http://localhost:3001/submit-inquiry', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            // Create popup overlay
+            const popupOverlay = document.createElement('div');
+            popupOverlay.style.position = 'fixed';
+            popupOverlay.style.top = '0';
+            popupOverlay.style.left = '0';
+            popupOverlay.style.width = '100%';
+            popupOverlay.style.height = '100%';
+            popupOverlay.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+            popupOverlay.style.display = 'flex';
+            popupOverlay.style.justifyContent = 'center';
+            popupOverlay.style.alignItems = 'center';
+            popupOverlay.style.zIndex = '1000';
+
+            // Create popup container
+            const popupContainer = document.createElement('div');
+            popupContainer.style.backgroundColor = '#fff';
+            popupContainer.style.padding = '20px 30px';
+            popupContainer.style.borderRadius = '8px';
+            popupContainer.style.boxShadow = '0 2px 10px rgba(0,0,0,0.3)';
+            popupContainer.style.textAlign = 'center';
+            popupContainer.style.maxWidth = '400px';
+            popupContainer.style.fontFamily = 'Arial, sans-serif';
+
+            // Create message element
+            const messageElem = document.createElement('p');
+            messageElem.textContent = 'Thank you for inquiry we will connect you soon';
+            messageElem.style.fontSize = '18px';
+            messageElem.style.marginBottom = '20px';
+            messageElem.style.color = '#333';
+
+            // Create close button
+            const closeButton = document.createElement('button');
+            closeButton.textContent = 'Close';
+            closeButton.style.backgroundColor = '#007bff';
+            closeButton.style.color = '#fff';
+            closeButton.style.border = 'none';
+            closeButton.style.padding = '10px 20px';
+            closeButton.style.borderRadius = '5px';
+            closeButton.style.cursor = 'pointer';
+            closeButton.style.fontSize = '16px';
+
+            closeButton.addEventListener('click', () => {
+                document.body.removeChild(popupOverlay);
+            });
+
+            popupContainer.appendChild(messageElem);
+            popupContainer.appendChild(closeButton);
+            popupOverlay.appendChild(popupContainer);
+            document.body.appendChild(popupOverlay);
+
+            document.getElementById('contactForm').reset();
+        })
+        .catch(error => {
+            formMessage.style.color = 'red';
+            if (error.message.includes('409')) {
+                formMessage.textContent = 'You have already submitted your inquiry.';
+            } else {
+                formMessage.textContent = 'There was an error submitting your inquiry. Please try again later.';
+            }
+            console.error('Error:', error);
+        });
     }
 });
 // for navigation..................................................................................
