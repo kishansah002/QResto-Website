@@ -15,7 +15,8 @@ const db = mysql.createConnection({
   host: 'localhost',
   user: 'u327747537_qrestoUser',
   password: 'Qrestosql@02',
-  database: 'u327747537_qrestodatabase'
+  database: 'u327747537_qrestodatabase',
+  port: 3001
 });
 
 db.connect(err => {
