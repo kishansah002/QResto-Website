@@ -64,7 +64,6 @@ app.post('/submit-inquiry', (req, res) => {
     res.json({ message: 'Inquiry submitted successfully.' });
   });
 });
-
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
