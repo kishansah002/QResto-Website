@@ -10,14 +10,14 @@
     flex-wrap: wrap;
     gap: 30px;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    width: 100vw;
 }
 
 #products .product {
-    flex-basis: calc(25% - 30px); /* Adjusted to account for gap */
+    /* Adjusted to account for gap */
     height: auto;
-    width: 23%;
+    width: 25vw;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    /* background-color: hsl(60, 38%, 97%); */
     background-image: url('Graphics/Cream%20and%20White%20Watercolor%20Background%20Document%20A4_20250511_143008_0000.png');
     background-size: cover;
     border-radius: 15px;
@@ -29,11 +29,13 @@
     transform: translateY(20px);
     padding: 20px;
 }
-#products .product-one{
+
+#products .product-one {
     border: 5px solid green;
     border-radius: 5px;
     box-shadow: 0 10px 10px green;
 }
+
 #products .product.appear {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -41,7 +43,7 @@
 
 #products .product:hover {
     background-image: none;
-    background-color:  orange;
+    background-color: orange;
     color: white;
     box-shadow: 0 8px 20px rgba(255, 102, 0, 0.6);
     transform: scale(1.05);
@@ -62,7 +64,7 @@
     font-weight: 700;
     color: #343a40;
     margin-bottom: 40px;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 #products .product h1 {
@@ -72,7 +74,7 @@
     margin-bottom: 10px;
     margin-top: 0;
     font-weight: 450;
-    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
 
 #products .product h2 {
@@ -80,15 +82,17 @@
     margin-bottom: 15px;
     color: #6c757d;
     font-weight: 600;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
 }
+
 #products .product h3 {
     align-self: center;
     margin-bottom: 15px;
     color: green;
     font-weight: 700;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
 }
+
 #products .product p {
     margin-left: 10px;
     margin-right: 10px;
@@ -171,13 +175,15 @@
         flex-wrap: wrap;
         justify-content: center;
         height: auto;
-        padding: 0 20px;
+        padding: 0;
+        width: 100vw;
+        box-sizing: border-box;
     }
 
     #products .product {
-        width: 90%;
-        padding: 15px;
-        transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+        width: 70vw;
+        height: auto;
+        padding: 20px;
     }
 
     #productHeading {
@@ -207,13 +213,20 @@
     #products {
         flex-wrap: wrap;
         justify-content: space-evenly;
+        width: 100vw;
         height: auto;
         padding: 0 30px;
     }
+
     #products .product {
-        width: 45%;
+        width: 28vw;
+        height: auto;
         padding: 20px;
         transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    #products .product.appear {
+        opacity: 1;
     }
 
     #productHeading {
@@ -239,13 +252,19 @@
     #products {
         flex-wrap: wrap;
         justify-content: space-evenly;
+        width: 100vw;
         height: auto;
         padding: 0 40px;
     }
+
     #products .product {
         width: 30%;
         padding: 20px;
         transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    #products .product.appear {
+        opacity: 1;
     }
 
     #productHeading {

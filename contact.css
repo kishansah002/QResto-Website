@@ -58,7 +58,7 @@
     display: block;
     margin-bottom: 1px;
     text-align: left;
-    font-size: 18px;
+    font-size: 24px;
     filter: drop-shadow(3px 3px 3px rgb(94, 89, 89));
 }
 
@@ -68,11 +68,10 @@
     padding: 10px;
     margin-bottom: 20px;
     border: 1px solid #ddd;
-    border-radius: 5px;
+    border-radius: 8px;
     box-sizing: border-box;
     font-size: 16px;
     color: #333;
-    border-radius: 50px;
     height: 70px;
     background-color: rgba(255, 255, 255, 0.67);
 }

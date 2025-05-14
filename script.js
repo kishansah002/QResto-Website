@@ -67,8 +67,15 @@ function navigateToSection(sectionId) {
       console.error('Element with ID ' + sectionId + ' not found.');
     }
   }
-// Initially hide the dropdown content
-document.querySelector(".dropdown-content").style.display = "none";
+document.addEventListener("DOMContentLoaded", () => {
+    // Show the dropdown menu icon initially in mobile view
+    const dropdown = document.querySelector(".dropdown");
+    if (dropdown) {
+        dropdown.style.display = "inline-block";
+    }
+    // Initially hide the dropdown content
+    document.querySelector(".dropdown-content").style.display = "none";
+});
 // ...............................Hero-HTMLTextAreaElement......................................
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -114,22 +121,28 @@ document.addEventListener('DOMContentLoaded', function () {
 document.addEventListener('DOMContentLoaded', function () {
     const section = document.getElementById('products');
     const products = document.querySelectorAll('#products .product');
+    const leftColumn = document.getElementById('leftColumn');
+    const rightColumn = document.getElementById('rightColumn');
     if (window.innerWidth <= 576) { // Only for phones
         // Add the 'appear' class when the page loads
         products.forEach(product => {
             product.classList.add('appear');
         });
+        leftColumn.classList.add('appear');
+        rightColumn.classList.add('appear');
     }
-    window.addEventListener('scroll', function () {
-        const sectionTop = section.getBoundingClientRect().top;
-        const windowHeight = window.innerHeight;
-
-        if (sectionTop < windowHeight * 0.7) { // 30% of the section is in view
-            products.forEach(product => {
-                product.classList.add('appear');
-            });
-        }
-    });
+    else{
+        window.addEventListener('scroll', function () {
+            const sectionTop = section.getBoundingClientRect().top;
+            const windowHeight = window.innerHeight;
+    
+            if (sectionTop < windowHeight * 0.7) { // 30% of the section is in view
+                products.forEach(product => {
+                    product.classList.add('appear');
+                });
+            }
+        });
+    }
 });
 // .....................................................for benefit Area...............................................................
 document.addEventListener('DOMContentLoaded', function () {
@@ -250,7 +263,7 @@ fetch(`${BACKEND_URL}/submit-inquiry`, {
 
             // Create message element
             const messageElem = document.createElement('p');
-            messageElem.textContent = 'Thank you for inquiry we will connect you soon';
+            messageElem.textContent = 'Thanks for reaching out! We will get back to you shortly.';
             messageElem.style.fontSize = '18px';
             messageElem.style.marginBottom = '20px';
             messageElem.style.color = '#333';
