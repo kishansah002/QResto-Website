@@ -1,13 +1,21 @@
+require('dotenv').config({ path: '../.env' });
+
 const express = require('express');
 const mysql = require('mysql2');
 const cors = require('cors');
 
 const app = express();
-const port = 65002;
+
+// Define global constants for database connection and port from environment variables
+const DB_HOST = process.env.DB_HOST;
+const DB_USER = process.env.DB_USER;
+const DB_PASSWORD = process.env.DB_PASSWORD;
+const DB_NAME = process.env.DB_NAME;
+const PORT = process.env.PORT || 3001;
 
 // Middleware
 app.use(cors({
-  origin: 'http://qresto.in',  // Replace with your frontend domain
+  origin: 'http://127.0.0.1:5500' // Allow frontend origin to fix CORS error
 }));
 
 app.use(express.json());
@@ -15,13 +23,15 @@ app.use(express.urlencoded({ extended: true }));
 
 // Database connection
 const db = mysql.createConnection({
-  host: 'srv664.hstgr.io',
-  user: 'u327747537_qrestoUser',
-  password: 'Qrestosql@02',
-  database: 'u327747537_qrestodatabase',
-  port: 65002
+  host: DB_HOST,
+  user: DB_USER,
+  password: DB_PASSWORD,
+  database: DB_NAME
 });
-
+console.log(DB_HOST);
+console.log(DB_USER);
+console.log(DB_PASSWORD);
+console.log(DB_NAME);
 db.connect(err => {
   if (err) {
     console.error('Database connection failed:', err);
@@ -59,6 +69,6 @@ app.post('/submit-inquiry', (req, res) => {
   });
 });
 
-app.listen(port, () => {
-  console.log(`Server running on port ${port}`);
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });

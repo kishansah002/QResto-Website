@@ -10,7 +10,7 @@ let menuBar = document.querySelector(".fa-bars");
 // Boolean to track the click state
 let isMenuClicked = false;
 let isCrossClicked = false;
-
+const BACKEND_URL = 'http://localhost:3001';
 // Add click event listener to the menu bar
 menuBar.addEventListener("click", () => {
     isMenuClicked = true; // Toggle the click state
@@ -210,15 +210,14 @@ document.getElementById('contactForm').addEventListener('submit', function (even
             city: city,
             message: message
         };
-
-        // Send data to backend
-        fetch('http://qresto.in:65002/submit-inquiry', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(data)
-        })
+// Send data to backend
+fetch(`${BACKEND_URL}/submit-inquiry`, {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(data)
+})
         .then(response => {
             if (!response.ok) {
                 throw new Error('Network response was not ok');
