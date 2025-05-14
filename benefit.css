@@ -101,6 +101,9 @@
     #benefit-Area #leftColumn,
     #rightColumn {
         width: 95%;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
     }
     #benefit-Area .benefits img {
         height: 100px;
