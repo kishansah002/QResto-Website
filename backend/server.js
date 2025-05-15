@@ -3,6 +3,7 @@ require('dotenv').config({ path: '../.env' });
 const express = require('express');
 const mysql = require('mysql2');
 const cors = require('cors');
+const path = require('path');
 
 const app = express();
 
@@ -14,12 +15,13 @@ const DB_NAME = process.env.DB_NAME;
 const PORT = process.env.PORT || 3001;
 
 // Middleware
-app.use(cors({
-  origin: 'http://127.0.0.1:5500' // Allow frontend origin to fix CORS error
-}));
+app.use(cors());
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// Serve frontend static files from 'public' folder
+app.use(express.static(path.join(__dirname, '../public')));
 
 // Database connection
 const db = mysql.createConnection({
@@ -28,6 +30,10 @@ const db = mysql.createConnection({
   password: DB_PASSWORD,
   database: DB_NAME
 });
+console.log(DB_HOST);
+console.log(DB_NAME);
+console.log(DB_PASSWORD);
+console.log(DB_USER);
 db.connect(err => {
   if (err) {
     console.error('Database connection failed:', err);
@@ -64,6 +70,12 @@ app.post('/submit-inquiry', (req, res) => {
     res.json({ message: 'Inquiry submitted successfully.' });
   });
 });
+
+// SPA fallback: for any GET request not handled above, serve index.html
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../public/index.html'));
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
