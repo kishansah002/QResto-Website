@@ -10,7 +10,7 @@ let menuBar = document.querySelector(".fa-bars");
 // Boolean to track the click state
 let isMenuClicked = false;
 let isCrossClicked = false;
-const BACKEND_URL = 'http://localhost:3001';
+const BACKEND_URL = 'http://77.37.47.232:3001';
 // Add click event listener to the menu bar
 menuBar.addEventListener("click", () => {
     isMenuClicked = true; // Toggle the click state
