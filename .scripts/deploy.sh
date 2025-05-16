@@ -5,7 +5,8 @@ echo "Deployment started...."
 
 # Load NVM
 export NVM_DIR="$HOME/.nvm"
-source $NVM_DIR/nvm.sh
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 export PATH=$PATH:$NVM_DIR/versions/node/v22.15.0/bin
 
 # Pull the latest version of the app
