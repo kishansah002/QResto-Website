@@ -1,9 +1,12 @@
 #!/bin/bash
 set -e
 
-echo "deployment started...."
+echo "Deployment started...."
 
-#pull the latest version of the app
+# Ensure NVM path is set
+export PATH=$PATH:/root/.nvm/versions/node/v22.15.0/bin
+
+# Pull the latest version of the app
 git pull origin main
 echo "New changes copied to server"
 
