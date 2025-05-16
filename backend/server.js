@@ -53,7 +53,7 @@ app.post('/submit-inquiry', (req, res) => {
   if (!cafe_name || !email || !phone || !city || !message) {
     return res.status(400).json({ error: 'All fields are required.' });
   }
-B
+
   const query = 'INSERT INTO inquiry (CafeName, Email, PhoneNumber, Your_City, Message) VALUES (?, ?, ?, ?, ?)';
   const values = [cafe_name, email, phone, city, message];
 
