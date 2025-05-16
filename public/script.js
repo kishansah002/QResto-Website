@@ -10,7 +10,8 @@ let menuBar = document.querySelector(".fa-bars");
 // Boolean to track the click state
 let isMenuClicked = false;
 let isCrossClicked = false;
-const BACKEND_URL = 'https://qresto.in';
+// const BACKEND_URL = 'https://qresto.in'; /// for production
+const BACKEND_URL = 'http://localhost:3001'; // for local
 // Add click event listener to the menu bar
 menuBar.addEventListener("click", () => {
     isMenuClicked = true; // Toggle the click state
@@ -231,11 +232,17 @@ fetch(`${BACKEND_URL}/submit-inquiry`, {
     },
     body: JSON.stringify(data)
 })
-        .then(response => {
+        .then(async (response) => {
+            const data = await response.json();
             if (!response.ok) {
-                throw new Error('Network response was not ok');
+                // 409 conflict
+                if (response.status === 409) {
+                    throw new Error(data.error || 'Duplicate entry');
+                } else {
+                    throw new Error('Network response was not ok');
+                }
             }
-            return response.json();
+            return data;
         })
         .then(data => {
             // Create popup overlay
@@ -292,8 +299,8 @@ fetch(`${BACKEND_URL}/submit-inquiry`, {
         })
         .catch(error => {
             formMessage.style.color = 'red';
-            if (error.message.includes('409')) {
-                formMessage.textContent = 'You have already submitted your inquiry.';
+            if (error.message.includes('already submitted')) {
+                formMessage.textContent = error.message;
             } else {
                 formMessage.textContent = 'There was an error submitting your inquiry. Please try again later.';
             }
