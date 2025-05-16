@@ -10,8 +10,8 @@ let menuBar = document.querySelector(".fa-bars");
 // Boolean to track the click state
 let isMenuClicked = false;
 let isCrossClicked = false;
-// const BACKEND_URL = 'https://qresto.in'; /// for production
-const BACKEND_URL = 'http://localhost:3001'; // for local
+const BACKEND_URL = 'https://qresto.in'; /// for production
+// const BACKEND_URL = 'http://localhost:3001'; // for local
 // Add click event listener to the menu bar
 menuBar.addEventListener("click", () => {
     isMenuClicked = true; // Toggle the click state
