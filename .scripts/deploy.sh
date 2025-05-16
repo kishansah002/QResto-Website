@@ -7,6 +7,7 @@ echo "Deployment started...."
 git pull origin main
 echo "New changes copied to server"
 
+cd /var/www/QResto-Website/backend
 echo "Installing dependencies...."
 /root/.nvm/versions/node/v22.15.0/bin/npm install --yes
 
