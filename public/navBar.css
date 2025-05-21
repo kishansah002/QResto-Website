@@ -78,6 +78,17 @@ header {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.266);
     transition: transform 0.3s ease, background-color 0.3s ease;
 }
+.main-app{
+    background-color: rgb(212, 120, 0);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    height: 30px;
+    transform: translate(0, 0);
+    font-size: 18px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.266);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
 #dropContact{
     background-color: rgb(255, 145, 2);
     color: white !important;
