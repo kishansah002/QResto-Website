@@ -14,36 +14,41 @@ const DB_PASSWORD = process.env.DB_PASSWORD;
 const DB_NAME = process.env.DB_NAME;
 const PORT = process.env.PORT || 3001;
 
-// Middleware
+// CORS setup
 app.use(cors({
-          origin: ['http://qresto.in', 'https://qresto.in'],
-          methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-          allowHeaders: ['Content-Type', 'Authorization']
+  origin: ['http://qresto.in', 'https://qresto.in', 'http://127.0.0.1:5500'],
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
 }));
-// app.use(cors());
+
+// Express body parsers
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Serve frontend static files from 'public' folder
 app.use(express.static(path.join(__dirname, '../public')));
 
-// Database connection
-const db = mysql.createConnection({
+// Database connection pool
+const pool = mysql.createPool({
+  connectionLimit: 10,  // You can adjust this as per requirement
   host: DB_HOST,
   user: DB_USER,
   password: DB_PASSWORD,
   database: DB_NAME
 });
+
 console.log(DB_HOST);
 console.log(DB_NAME);
 console.log(DB_PASSWORD);
 console.log(DB_USER);
-db.connect(err => {
+
+pool.getConnection((err, connection) => {
   if (err) {
     console.error('Database connection failed:', err);
     process.exit(1);
   }
-  console.log('Connected to database.');
+  console.log('Connected to database via pool.');
+  connection.release(); // Release after testing connection
 });
 
 // POST endpoint to receive inquiry data
@@ -57,7 +62,7 @@ app.post('/submit-inquiry', (req, res) => {
   const query = 'INSERT INTO inquiry (CafeName, Email, PhoneNumber, Your_City, Message) VALUES (?, ?, ?, ?, ?)';
   const values = [cafe_name, email, phone, city, message];
 
-  db.query(query, values, (err, results) => {
+  pool.query(query, values, (err, results) => {
     if (err) {
       console.error('Error inserting data:', err);
       if (err.code === 'ER_DUP_ENTRY') {
@@ -80,7 +85,9 @@ app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, '../public/index.html'));
 });
 
+// Start the server
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`Server running on port ${PORT}`);
 });
 
+module.exports = pool; // if you want to use it in other files
