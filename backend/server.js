@@ -37,10 +37,10 @@ const pool = mysql.createPool({
   database: DB_NAME
 });
 
-console.log(DB_HOST);
-console.log(DB_NAME);
-console.log(DB_PASSWORD);
-console.log(DB_USER);
+// console.log(DB_HOST);
+// console.log(DB_NAME);
+// console.log(DB_PASSWORD);
+// console.log(DB_USER);
 
 pool.getConnection((err, connection) => {
   if (err) {
