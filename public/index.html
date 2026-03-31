@@ -4,304 +4,341 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QResto</title>
-    <!-- //css for icons------------------------ -->
+    <title>QResto | The Enterprise OS for QR Restaurants</title>
+    <meta name="description"
+        content="QResto is the world's leading QR-based restaurant management platform. Transform dine-in operations with digital menus, table ordering, analytics, and contactless payments.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <!-- // css for navBar--------------------------- -->
-    <link rel="stylesheet" href="navBar.css">
-    <link rel="stylesheet" href="heroArea.css">
-    <link rel="stylesheet" href="steps.css">
-    <link rel="stylesheet" href="product.css">
-    <link rel="stylesheet" href="benefit.css">
-    <link rel="stylesheet" href="whyQResto.css">
-    <link rel="stylesheet" href="contact.css">
-    <link rel="stylesheet" href="footer.css">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <header>
-        <!-- NavBar............................... -->
-        <nav id="nav-bar">
-            <ul>
-                <li>
-                    <img src="Graphics/logo1.png" alt="QResto logo" id="logo">
-                </li>
-                <li>
-                    <a href="#Hero-Area" style="color: rgb(212, 120, 0)" class="HideWhenResponsive">Home</a>
-                </li>
-                <li class="HideWhenResponsive">
-                    <a href="#products">Pricing</a>
-                </li>
-                <li class="HideWhenResponsive">
-                    <a href="#content">About Us</a>
-                </li>
-                <!-- <li class="main-app">
-                    <a href="#app.qresto.in">Upgrade to a Smart Menu</a>
-                </li> -->
-                <li class="HideWhenResponsive">
-                    <button id="contactbtn" onclick="navigateToSection('contact')">Contact Now!</button>
-                </li>
+    <header class="site-header">
+        <nav id="nav-bar" class="container nav-wrap">
+            <a class="brand" href="#Hero-Area" aria-label="QResto Home">
+                <!-- <img src="Graphics/logo1.png" alt="QResto logo" id="logo"> -->
+                <span>QResto</span>
+            </a>
+
+            <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="#Hero-Area">Home</a></li>
+                <li><a href="#stepsArea">Platform</a></li>
+                <li><a href="#benefit-Area">Benefits</a></li>
+                <li><a href="#products">Pricing</a></li>
+                <li><a href="#whyQResto-Area">Why QResto</a></li>
+                <li><a href="#contact" class="btn btn-sm">Book Demo</a></li>
             </ul>
-            <div class="dropdown">
-                <i class="fa-solid fa-bars dropbtn"></i>
-                <div class="dropdown-content">
-                    <a href="#Hero-Area" style="color: rgb(212, 120, 0)" id="dropHome"
-                        onclick="navigateToSection('Hero-Area')">Home</a>
-                    <a href="#products" id="dropPricing" onclick="navigateToSection('products')">Pricing</a>
-                    <a href="#impLinks" id="dropAbout" onclick="navigateToSection('footer')">About Us</a>
-                    <a href="#contact" id="dropContact" onclick="navigateToSection('contact')">Contact Now!</a>
-                    <!-- <a href="#app.qresto.in" class="main-app">Upgrade to a Smart Menu</a> -->
-                </div>
+
+            <div id="mobile-menu" class="mobile-menu" hidden>
+                <a href="#Hero-Area">Home</a>
+                <a href="#stepsArea">Platform</a>
+                <a href="#benefit-Area">Benefits</a>
+                <a href="#products">Pricing</a>
+                <a href="#whyQResto-Area">Why QResto</a>
+                <a href="#contact">Book Demo</a>
             </div>
         </nav>
     </header>
+
     <main>
-        <!-- hero area .................................. -->
-        <section id="Hero-Area">
-            <div id="heroImage">
-                <img src="Graphics/MainPhoto2.jpg" alt="">
-            </div>
-            <div id="description">
-                <img src="Graphics/cropped logo.png" alt="QResto logo">
-                <h1>QR Based Ordering System</h1>
-                <h6>"Transform your paper menu into a sleek digital experience"</h6>
-                <p>QResto streamlines the dining experience by allowing customers to effortlessly scan QR codes to view
-                    menus directly from their smartphones. This innovative solution enhances efficiency, reduces wait
-                    times, and minimizes contact, ensuring a seamless and convenient service for both customers and
-                    staff.</p>
-            </div>
-        </section>
-        <!-- steps to order section...................................... -->
-        <section id="stepsArea">
-            <h1 id="stepsHeading">How does it works?</h1>
-            <p id="stepsPara">Follow the bellow steps to convert your paper menu into a sleek digital experience</p>
-            <div id="steps">
-                <div class="stepBox" id="scan">
-                    <img src="Graphics/createAccountNew.png" alt="">
-                    <h1>Create Account</h1>
-                    <p>Register by providing your details to get started.</p>
+        <section id="Hero-Area" class="hero container reveal">
+            <div class="hero-content">
+                <!-- <p class="eyebrow">World's #1 QR Restaurant Platform</p> -->
+                <h1>Operate every table, order, and Report from one intelligent system.</h1>
+                <p class="hero-lead">Qresto helps restaurants digitize dine-in operations with smart QR menus, direct table ordering, kitchen workflows, and real-time business insights.</p>
+                <div class="hero-cta">
+                    <a class="btn" href="#contact">Book Demo</a>
+                    <a class="btn btn-ghost" href="https://web.qresto.in" target="_blank" rel="noopener">Open Live App</a>
                 </div>
-                <div class="stepBox" id="menu">
-                    <img src="Graphics/newAddMenu (2).png" alt="">
-                    <h1>Add Menu</h1>
-                    <p>Upload and customize your menu items for customers.</p>
+                <div class="hero-stats">
+                    <div><strong>3-in-1</strong><span>Menu, Orders & Kitchen</span></div>
+                    <div><strong>24/7</strong><span>Digital Menu Access</span></div>
+                    <div><strong>100%</strong><span>Contactless Menu Experience</span></div>
                 </div>
-                <div class="stepBox" id="place">
-                    <img src="Graphics/New Order.png" alt="">
-                    <h1>Start Taking Orders</h1>
-                    <p>Accept orders seamlessly and enhance your dining experience.</p>
+            </div>
+
+            <div id="heroImage" class="hero-media">
+                <img src="Graphics/MainPhoto2.jpg" alt="Customers using QResto at a modern restaurant">
+                <div class="floating-card">
+                    <p>Today's Performance</p>
+                    <h3>+27% Table Turnover</h3>
+                    <span>powered by QResto Intelligence</span>
                 </div>
             </div>
         </section>
-        <!-- benefits................................................................................... -->
-        <h1 id="benefitHeading">Benefits</h1>
-        <p id="benefitSubHeading">Here are some Benefits of using QResto</p>
-        <section id="benefit-Area">
-            <div id="leftColumn">
-                <div class="benefits">
-                    <img src="Graphics/Efficciency and speed.png" alt="">
-                    <div class="benefitNameDes">
-                        <h1 class="benefitName">Efficiency And Speed</h1>
-                        <p class="benefitDes">Customers can place orders directly from their table without waiting for a
-                            server, speeding up the entire process.</p>
-                    </div>
-                </div>
-                <div class="benefits">
-                    <img src="Graphics/cost.png" alt="">
-                    <div class="benefitNameDes">
-                        <h1 class="benefitName">Reduces Costs</h1>
-                        <p class="benefitDes">With an automated ordering system, you may need fewer staff for taking
-                            orders, allowing you to allocate resources more effectively.</p>
-                    </div>
-                </div>
-                <div class="benefits">
-                    <img src="Graphics/accuracy.png" alt="">
-                    <div class="benefitNameDes">
-                        <h1 class="benefitName">Enhance Accuracy</h1>
-                        <p class="benefitDes">Directly inputting orders eliminates miscommunication between customers
-                            and staff.</p>
-                    </div>
-                </div>
+
+        <section id="stepsArea" class="section container reveal">
+            <div class="section-head">
+                <p class="eyebrow">Platform Workflow</p>
+                <h2 id="stepsHeading">Go live in minutes, not days.</h2>
+                <p id="stepsPara">A streamlined platform built for restaurants looking to modernize menu, ordering, and daily operations.</p>
             </div>
-            <div id="rightColumn">
-                <div class="benefits">
-                    <img src="Graphics/increase sales.png" alt="">
-                    <div class="benefitNameDes">
-                        <h1 class="benefitName">Increase Sales</h1>
-                        <p class="benefitDes">Customers appreciate the ability to modify their orders to suit their
-                            tastes and dietary needs, leading to repeat business.</p>
-                    </div>
+            <div id="steps" class="grid-3">
+                <article class="stepBox card" id="scan">
+                    <img src="Graphics/createAccountNew.png" alt="Onboarding icon">
+                    <h3>Launch Brand Workspace</h3>
+                    <p>Configure outlets, table maps, staff roles, and tax rules from a central command dashboard.</p>
+                </article>
+                <article class="stepBox card" id="menu">
+                    <img src="Graphics/newAddMenu (2).png" alt="Digital menu icon">
+                    <h3>Publish Smart Menus</h3>
+                    <p>Create multilingual menus with dynamic pricing, allergen flags, and inventory-aware availability.</p>
+                </article>
+                <article class="stepBox card" id="place">
+                    <img src="Graphics/New Order.png" alt="Order management icon">
+                    <h3>Scale Service Operations</h3>
+                    <p>Accept orders in real time, route to kitchens instantly, and optimize service throughput.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="benefit-Area" class="section container reveal">
+            <div class="section-head">
+                <p class="eyebrow">Business Outcomes</p>
+                <h2 id="benefitHeading">Built for measurable, board-level impact.</h2>
+                <p id="benefitSubHeading">Every QResto module is engineered to increase revenue, reduce operational friction, and improve guest satisfaction.</p>
+            </div>
+
+            <div class="benefit-grid">
+                <div id="leftColumn" class="benefit-col">
+                    <article class="benefits card">
+                        <img src="Graphics/Efficciency and speed.png" alt="Efficiency icon">
+                        <div class="benefitNameDes">
+                            <h3 class="benefitName">Operational Speed</h3>
+                            <p class="benefitDes">Guests browse, order, and reorder without waiting for manual service intervention.</p>
+                        </div>
+                    </article>
+                    <article class="benefits card">
+                        <img src="Graphics/cost.png" alt="Cost control icon">
+                        <div class="benefitNameDes">
+                            <h3 class="benefitName">Cost Efficiency</h3>
+                            <p class="benefitDes">Reduce menu printing, minimize errors, and deploy labor to higher-value guest experiences.</p>
+                        </div>
+                    </article>
+                    <article class="benefits card">
+                        <img src="Graphics/accuracy.png" alt="Accuracy icon">
+                        <div class="benefitNameDes">
+                            <h3 class="benefitName">Order Accuracy</h3>
+                            <p class="benefitDes">Direct customer input and kitchen sync remove communication gaps at every touchpoint.</p>
+                        </div>
+                    </article>
                 </div>
-                <div class="benefits">
-                    <img src="Graphics/insights.png" alt="">
-                    <div class="benefitNameDes">
-                        <h1 class="benefitName">Customer Data Insights</h1>
-                        <p class="benefitDes">Collect data on customer preferences and ordering habits to tailor your
-                            offerings and marketing strategies.</p>
-                    </div>
-                </div>
-                <div class="benefits">
-                    <img src="Graphics/reduce contact.png" alt="">
-                    <div class="benefitNameDes">
-                        <h1 class="benefitName">Reduces Physical Contact</h1>
-                        <p class="benefitDes">Especially relevant in today's world, minimizing physical contact can
-                            enhance hygiene and make customers feel safer.</p>
-                    </div>
+
+                <div id="rightColumn" class="benefit-col">
+                    <article class="benefits card">
+                        <img src="Graphics/increase sales.png" alt="Sales growth icon">
+                        <div class="benefitNameDes">
+                            <h3 class="benefitName">Revenue Growth</h3>
+                            <p class="benefitDes">Smart upsell recommendations and combo logic increase average order value automatically.</p>
+                        </div>
+                    </article>
+                    <article class="benefits card">
+                        <img src="Graphics/insights.png" alt="Insights icon">
+                        <div class="benefitNameDes">
+                            <h3 class="benefitName">Executive Insights</h3>
+                            <p class="benefitDes">Track peak hours, bestsellers, and guest behavior with real-time analytics dashboards.</p>
+                        </div>
+                    </article>
+                    <article class="benefits card">
+                        <img src="Graphics/reduce contact.png" alt="Contactless icon">
+                        <div class="benefitNameDes">
+                            <h3 class="benefitName">Contactless Excellence</h3>
+                            <p class="benefitDes">Deliver a modern, hygienic, and premium dining journey from scan to payment.</p>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
-        <!-- ....................pricing........................................................................... -->
-        <h1 id="productHeading">Choose Your Plan</h1>
-        <section id="products">
-            <div class="product-one product">
-                <h2>Base Plan</h2>
-                <h1>INR 199/ month</h1>
-                <h1>INR 799/ 6month</h1>
-                <h1>INR 1499/ Year</h1>
-                <h3>First 2 Months Are Free🎉</h3>
-                <p>Ideal for cafes looking to modernize their menu display. Customers can easily scan a QR code to view
-                    the menu on their smartphones, reducing the need for physical menus and making it easier to update
-                    menu items.</p>
-                <ol>
-                    <li>Dynamic Digital Menu</li>
-                    <li>QR Code Generation</li>
-                    <li>Responsive Design</li>
-                    <li>Admin Control Panel</li>
-                    <li>Real-Time Menu Updates</li>
-                    <li>Menu Categorization</li>
-                    <li>No App Installation</li>
-                </ol>
-                <h3 class="status">Live</h3>
-                <button class="productbtn" onclick="window.open('https://app.qresto.in', '_blank')">Try For Free</button>
-            </div>
-            <div class="product-two product">
-                <h2>Mid Plan</h2>
-                <h1>INR ****/month</h1>
-                <h1>INR *****/ year</h1>
-                <p>Perfect for cafes aiming to enhance their ordering process. Customers can not only view the menu via
-                    QR code but also place orders directly from their smartphones, streamlining the ordering process and
-                    reducing wait times</p>
-                <ol>
-                    <li>Table-Side Ordering</li>
-                    <li>Real-Time Order Status</li>
-                    <li>Order Confirmation Notification</li>
-                    <li>Split Bill Feature</li>
-                    <li>Order History</li>
-                    <li>Real-Time Order Updates</li>
-                    <li>Customizable Menu</li>
-                    <li>Customer Order Tracking</li>
 
-                </ol>
-                <h3 class="status">Coming Soon</h3>
-                <button class="productbtn" onclick="scrollToSection('contact')">Buy Now</button>
+        <section class="section container reveal">
+            <div class="section-head">
+                <p class="eyebrow">Enterprise Pricing</p>
+                <h2 id="productHeading">Choose the scale that matches your growth.</h2>
+                <p class="pricing-offer">🎉 1 Month Free on all plans</p>
             </div>
-            <div class="product-three product">
-                <h2>Advance Plan</h2>
-                <h1>INR ****/month</h1>
-                <h1>INR *****/ year</h1>
-                <p>The ultimate solution for a fully digital and seamless dining experience. Customers can view the
-                    menu, place orders, and make payments directly from their smartphones, providing a convenient and
-                    contactless service.</p>
-                <ol>
-                    <li>Table-Side Ordering</li>
-                    <li>Real-Time Order Status</li>
-                    <li>Order Confirmation Notification</li>
-                    <li>Split Bill Feature</li>
-                    <li>Order History</li>
-                    <li>Real-Time Order Updates</li>
-                    <li>Customizable Menu</li>
-                    <li>Customer Order Tracking</li>
-                    <li>One-Click Payment</li>
-                    <li>Advanced Analytics and Reporting</li>
-                    <li>Tip Addition</li>
-                    <li>Digital Receipt</li>
-                    <li>Contactless Checkout</li>
-                </ol>
-                <h3 class="status">Coming Soon</h3>
-                <button class="productbtn" onclick="scrollToSection('contact')">Buy Now</button>
+            <div id="products" class="grid-3 pricing-grid">
+                <article class="product card product-one">
+                    <h3>Base</h3>
+                    <div class="plan-pricing" aria-label="Base plan pricing" data-1="199" data-3="549" data-6="1099" data-12="1999">
+                        <strong class="price-amount">₹199</strong>
+                    </div>
+                    <div class="pricing-selector" role="tablist" aria-label="Base billing duration">
+                        <button class="month-chip active" type="button" data-month="1" role="tab" aria-selected="true">1M</button>
+                        <button class="month-chip" type="button" data-month="3" role="tab" aria-selected="false">3M</button>
+                        <button class="month-chip" type="button" data-month="6" role="tab" aria-selected="false">6M</button>
+                        <button class="month-chip" type="button" data-month="12" role="tab" aria-selected="false">12M</button>
+                    </div>
+                    <p class="plan-intro">Ideal for restaurants and cafes looking to digitize their menu and simplify daily operations. Customers can easily scan a QR code to view the menu on their smartphones, while the restaurant can manage menu items and handle basic billing more efficiently.</p>
+                    <ul>
+                        <li>Dynamic Digital Menu</li>
+                        <li>Fast Billing</li>
+                        <li>QR Code Generation</li>
+                        <li>Responsive Design</li>
+                        <li>Admin Control Panel</li>
+                        <li>Real-Time Menu Updates</li>
+                        <li>Menu Categorization</li>
+                        <li>No App Installation</li>
+                    </ul>
+                    <p class="status live">Live</p>
+                    <a class="btn" href="https://web.qresto.in" target="_blank" rel="noopener">Start Free Trial</a>
+                </article>
+
+                <article class="product card product-two">
+                    <h3>Mid</h3>
+                    <div class="plan-pricing" aria-label="Mid plan pricing" data-1="499" data-3="1449" data-6="2949" data-12="4999">
+                        <strong class="price-amount">₹499</strong>
+                    </div>
+                    <div class="pricing-selector" role="tablist" aria-label="Mid billing duration">
+                        <button class="month-chip active" type="button" data-month="1" role="tab" aria-selected="true">1M</button>
+                        <button class="month-chip" type="button" data-month="3" role="tab" aria-selected="false">3M</button>
+                        <button class="month-chip" type="button" data-month="6" role="tab" aria-selected="false">6M</button>
+                        <button class="month-chip" type="button" data-month="12" role="tab" aria-selected="false">12M</button>
+                    </div>
+                    <p class="plan-intro">Ideal for restaurants and cafes looking to go beyond basic digital menus and gain better control over their business. Along with QR-based menu management and billing, this plan provides sales analysis and useful insights to help improve daily operations and decision-making.</p>
+                    <ul>
+                        <li>Everything in Base</li>
+                        <li>Sales Dashboard</li>
+                        <li>Revenue Tracking</li>
+                        <li>Order Reports</li>
+                        <li>Business Insights</li>
+                        <li>Best-Selling Item Analysis</li>
+                        <li>Category Performance Reports</li>
+                        <li>Billing Records</li>
+                        <li>Better Restaurant Control</li>
+                        <li>Priority Support</li>
+                    </ul>
+                    <p class="status live">Live</p>
+                    <a class="btn" href="https://web.qresto.in" target="_blank" rel="noopener">Start Free Trial</a>
+                </article>
+
+                <article class="product card product-three featured">
+                    <p class="badge">Most Popular</p>
+                    <h3>Pro</h3>
+                    <div class="plan-pricing" aria-label="Pro plan pricing" data-1="999" data-3="2949" data-6="5949" data-12="9999">
+                        <strong class="price-amount">₹999</strong>
+                    </div>
+                    <div class="pricing-selector" role="tablist" aria-label="Pro billing duration">
+                        <button class="month-chip active" type="button" data-month="1" role="tab" aria-selected="true">1M</button>
+                        <button class="month-chip" type="button" data-month="3" role="tab" aria-selected="false">3M</button>
+                        <button class="month-chip" type="button" data-month="6" role="tab" aria-selected="false">6M</button>
+                        <button class="month-chip" type="button" data-month="12" role="tab" aria-selected="false">12M</button>
+                    </div>
+                    <p class="plan-intro">Ideal for restaurants that want to simplify dine-in ordering and improve service speed. Customers can scan their table QR code and place orders directly, while the kitchen receives orders instantly through a dedicated dashboard for smoother operations.</p>
+                    <ul>
+                        <li>Everything in Mid</li>
+                        <li>Table-wise QR Codes</li>
+                        <li>Customer Order from Table</li>
+                        <li>No Waiter Needed for Taking Order</li>
+                        <li>Orders Sent Directly to Kitchen</li>
+                        <li>Kitchen Dashboard Access</li>
+                        <li>Live Incoming Order View</li>
+                        <li>Faster Table Service</li>
+                        <li>Better Dine-in Order Management</li>
+                        <li>Smooth Restaurant Workflow</li>
+                    </ul>
+                    <p class="status live">Live</p>
+                    <a class="btn" href="https://web.qresto.in" target="_blank" rel="noopener">Start Free Trial</a>
+                </article>
             </div>
         </section>
-        <!-- Why choose QResto.................................................................................. -->
-        <h1 id="whyQRestoHeading">Why Choose QResto?</h1>
-        <section id="whyQResto-Area">
-            <div class="Answers-contents">
-                <i class="fa-solid fa-people-group"></i>
-                <h2>Trusted Expertise</h2>
-                <p>"Our seasoned professionals are committed to delivering top-notch service for you."</p>
+
+        <section id="whyQResto-Area" class="section container reveal">
+            <div class="section-head">
+                <p class="eyebrow">Why Choose Us</p>
+                <h2 id="whyQRestoHeading">A platform built for reliability, scale, and trust.</h2>
             </div>
-            <div class="Answers-contents">
-                <i class="fa-regular fa-handshake"></i>
-                <h2>Proven Success</h2>
-                <p>QResto is built to support your growth, streamline operations, and enhance customer satisfaction.
-                </p>
-            </div>
-            <div class="Answers-contents">
-                <i class="fa-solid fa-indian-rupee-sign"></i>
-                <h2>Affordable Quality</h2>
-                <p>QResto offers top-notch features and services at a price that won't break the bank.</p>
-            </div>
-            <div class="Answers-contents">
-                <i class="fa-solid fa-heart"></i>
-                <h2>Customer First</h2>
-                <p>From user-friendly interfaces to responsive
-                    support, we are committed to making your experience with QResto as smooth and enjoyable as possible.
-                </p>
+            <div class="grid-4">
+                <article class="Answers-contents card">
+                    <i class="fa-solid fa-people-group"></i>
+                    <h3>Enterprise Expertise</h3>
+                    <p>Our hospitality specialists support every deployment from pilot launch to global standardization.</p>
+                </article>
+                <article class="Answers-contents card">
+                    <i class="fa-regular fa-handshake"></i>
+                    <h3>Proven at Scale</h3>
+                    <p>Hundereds of diners use QResto every month across premium restaurants, chains, and food courts.</p>
+                </article>
+                <article class="Answers-contents card">
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                    <h3>High ROI Model</h3>
+                    <p>Drive faster service and better margins with one affordable, centralized operations platform.</p>
+                </article>
+                <article class="Answers-contents card">
+                    <i class="fa-solid fa-heart"></i>
+                    <h3>Customer-First DNA</h3>
+                    <p>From intuitive interfaces to responsive support, QResto is designed around guest and staff success.</p>
+                </article>
             </div>
         </section>
-        <!-- contact now........................................................................................ -->
-        <section id="contact">
-            <div id="NameDes">
-                <h1>Contact Us</h1>
-                <p>Contact Now for more Details</p>
-                <h2><i class="fa-solid fa-phone"></i> 7000-752-987</h2>
-                <h2><i class="fa-solid fa-envelope"></i> QResto00@gmail.com</h2>
+
+        <section id="contact" class="section container contact-section reveal">
+            <div id="NameDes" class="contact-intro">
+                <p class="eyebrow">Get in Touch</p>
+                <h2>Book a strategic demo with our product experts.</h2>
+                <p>Tell us about your restaurant operations, and we'll design a deployment roadmap for your team.</p>
+                <h3><i class="fa-solid fa-phone"></i> +91 7000-752-987</h3>
+                <h3><i class="fa-solid fa-envelope"></i> QResto00@gmail.com</h3>
             </div>
-            <div id="contactNowBox">
-<form id="contactForm">
-                    <label for="cafe-name">Your business Name:</label><br>
-                    <input type="text" id="cafe-name" name="cafe_name" required><br><br>
+            <div id="contactNowBox" class="card">
+                <form id="contactForm">
+                    <label for="cafe-name">Business Name</label>
+                    <input type="text" id="cafe-name" name="cafe_name" required>
 
-                    <label for="email">Email:</label><br>
-                    <input type="email" id="email" name="email" required><br><br>
+                    <label for="email">Work Email</label>
+                    <input type="email" id="email" name="email" required>
 
-                    <label for="phone">Phone Number:</label><br>
-                    <input type="tel" id="phone" name="phone" required><br><br>
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required>
 
-                    <label for="city">Your City:</label><br>
-                    <input type="city" id="city" name="city" required><br><br>
+                    <label for="city">City</label>
+                    <input type="text" id="city" name="city" required>
 
-                    <label for="message">Message:</label><br>
-                    <textarea id="message" name="message" required></textarea><br><br>
+                    <label for="message">How can we help?</label>
+                    <textarea id="message" name="message" rows="4" required></textarea>
 
-                    <input type="submit" value="Submit">
+                    <button type="submit" class="btn submit-btn">Submit Inquiry</button>
                 </form>
-                <div id="formMessage" style="color: green; font-weight: bold;"></div>
+                <div id="formMessage" role="status" aria-live="polite"></div>
             </div>
         </section>
     </main>
+
     <footer id="footer">
-        <div id="contact">
-            <h2><i class="fa-solid fa-phone"></i> 7000-752-987</h2>
-            <h2><i class="fa-solid fa-envelope"></i> QResto00@gmail.com</h2>
-        </div>
-        <div id="content">
-            <img src="Graphics/cropped logo.png" alt="">
-            <p>by</p>
-            <h4>kishan sah and production</h4>
-            <p>&copy; 2025 All Rights Reserved</p>
-        </div>
-        <div id="impLinks">
-            <h1>Important links</h1>
-            <a href="">Facebook</a>
-            <a href="">Instagram</a>
-            <a href="">LinkedIn</a>
+        <div class="container footer-wrap">
+            <div class="footer-brand" id="content">
+                <img src="Graphics/cropped logo.png" alt="QResto">
+                <p>QResto by Kishan Sah & Production</p>
+                <p>&copy; 2026 QResto. All rights reserved.</p>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Contact</h4>
+                <a href="tel:+917000752987">+91 7000-752-987</a>
+                <a href="mailto:QResto00@gmail.com">QResto00@gmail.com</a>
+            </div>
+
+            <div id="impLinks" class="footer-links">
+                <h4>Company</h4>
+                <a href="#whyQResto-Area">About</a>
+                <a href="#products">Pricing</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Social</h4>
+                <a href="#">LinkedIn</a>
+                <a href="#">Instagram</a>
+                <a href="#">YouTube</a>
+            </div>
         </div>
     </footer>
+
     <script src="script.js"></script>
-</script>
 </body>
 
 </html>
