@@ -4,7 +4,7 @@
     margin-top: auto;
     height: 800px;
     width: 100%;
-    background-color: whitesmoke;
+    background-color: #fafafa;
     display: flex;
     justify-content: center;
 }
@@ -22,11 +22,13 @@
     /* Initially hide products */
     transform: translateX(-60%);
     align-self: center;
+    animation: slideInLeft 0.8s ease-out forwards 0.3s;
 }
 
 #benefit-Area #rightColumn {
     right: 10%;
     transform: translateX(60%);
+    animation: slideInRight 0.8s ease-out forwards 0.4s;
 }
 
 #benefit-Area #leftColumn {
@@ -40,7 +42,7 @@
 
 #benefitSubHeading {
     text-align: center;
-    color: teal;
+    color: #ff9500;
 }
 
 #benefit-Area .benefits {
@@ -51,6 +53,11 @@
     flex-direction: row;
     align-items: center;
     justify-content: center;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#benefit-Area .benefits:hover {
+    transform: translateY(-8px);
 }
 
 #leftColumn .benefits {
@@ -73,7 +80,7 @@
 }
 
 .benefitName {
-    color: rgb(255, 149, 0);
+    color: #ff9500;
 }
 
 #benefit-Area #rightColumn.appear,
@@ -91,7 +98,7 @@
         height: auto;
         /* Adjusted for better responsiveness */
         width: 100%;
-        background-color: whitesmoke;
+        background-color: #fafafa;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -127,11 +134,7 @@
         min-height: 100vh;
         /* Adjusted for better responsiveness */
         width: 100%;
-        background-color: whitesmoke;
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
-        align-items: center;
+        background-color: #fafafa;
     }
 
     #benefit-Area #leftColumn,
@@ -162,7 +165,7 @@
         min-height: 100vh;
         /* Adjusted for better responsiveness */
         width: 100%;
-        background-color: whitesmoke;
+        background-color: #fafafa;
         display: flex;
         flex-direction: row;
         justify-content: center;

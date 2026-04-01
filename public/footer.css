@@ -1,5 +1,5 @@
 footer {
-    background-color: #1d2227;
+    background-color: #333333;
     color: #ffffff; 
     padding: 0;
     margin: 0;
@@ -14,12 +14,12 @@ footer div {
     width: 30%;
     height: 90% !important;
     flex-direction: column;
-    background-color: #1d2227;
+    background-color: #333333;
     justify-content: center !important;
     padding: 0;
 }
 footer #contact {
-    background-color: #1d2227;
+    background-color: #333333;
     align-items: center;
 }
 footer #contact h1,h2 {

@@ -18,13 +18,32 @@
 #whyQResto-Area .Answers-contents {
     height: auto;
     width: 18%;
-    background-color: rgba(255, 187, 61, 0.781);
+    background-color: #fafafa;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    transition: transform 0.3s ease-in;
+    transition: transform 0.3s ease-in, background-color 0.3s ease;
     padding: 20px;
+    animation: fadeInUp 0.6s ease-out;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+}
+
+#whyQResto-Area .Answers-contents:nth-child(1) {
+    animation-delay: 0s;
+}
+
+#whyQResto-Area .Answers-contents:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+#whyQResto-Area .Answers-contents:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+#whyQResto-Area .Answers-contents:nth-child(4) {
+    animation-delay: 0.45s;
 }
 #whyQRestoHeading {
     text-align: center;
@@ -38,18 +57,30 @@
     padding-left: 20px;
     padding-right: 20px;
     font-weight: 100;
-    color: rgb(54, 54, 54);
+    color: #333333;
 }
 #whyQResto-Area .Answers-contents h2 {
-    color: rgb(0, 98, 98);
+    color: #ff9500;
 }
 #whyQResto-Area .Answers-contents i {
     font-size: 50px;
+    color: #ff9500;
 }
 #whyQResto-Area .Answers-contents:hover {
-    box-shadow: 0px 5px 15px teal;
+    background-color: #ff9500;
+    box-shadow: 0px 5px 15px rgba(255, 149, 0, 0.4);
     transform: scale(1.05);
     transform-origin: center;
+    color: #ffffff;
+}
+
+#whyQResto-Area .Answers-contents:hover p {
+    color: #ffffff;
+}
+
+#whyQResto-Area .Answers-contents:hover h2,
+#whyQResto-Area .Answers-contents:hover i {
+    color: #ffffff;
 }
 
 /* Responsive Design .............................................*/

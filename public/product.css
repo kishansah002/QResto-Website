@@ -4,8 +4,7 @@
     justify-content: space-evenly;
     margin: 0;
     padding: 20px 40px;
-    background-color: #f8f9fa;
-    min-height: 700px;
+    background-color: #fafafa;
     margin-bottom: 100px;
     flex-wrap: wrap;
     gap: 30px;
@@ -18,8 +17,7 @@
     height: auto;
     width: 25vw;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    background-image: url('Graphics/Cream%20and%20White%20Watercolor%20Background%20Document%20A4_20250511_143008_0000.png');
-    background-size: cover;
+    background-color: #ffffff;
     border-radius: 15px;
     display: flex;
     flex-direction: column;
@@ -28,6 +26,7 @@
     opacity: 0;
     transform: translateY(20px);
     padding: 20px;
+    animation: scaleIn 0.6s ease-out forwards;
 }
 
 #products .product-one {
@@ -41,12 +40,27 @@
     transform: translateY(0) scale(1);
 }
 
+#products .product:nth-child(1) {
+    animation-delay: 0s;
+}
+
+#products .product:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+#products .product:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+#products .product:nth-child(4) {
+    animation-delay: 0.45s;
+}
+
 #products .product:hover {
-    background-image: none;
-    background-color: orange;
+    background-color: #ff9500;
     color: white;
-    box-shadow: 0 8px 20px rgba(255, 102, 0, 0.6);
-    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(255, 149, 0, 0.6);
+    transform: scale(1.08) translateY(-10px);
     cursor: pointer;
     transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -88,7 +102,7 @@
 #products .product h3 {
     align-self: center;
     margin-bottom: 15px;
-    color: green;
+    color: #ff9500;
     font-weight: 700;
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
 }
@@ -140,7 +154,7 @@
 
 #products .one .status {
     align-self: center;
-    color: #28a745;
+    color: #ff9500;
 }
 
 #products .two .status,

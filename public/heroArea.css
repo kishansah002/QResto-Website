@@ -8,6 +8,7 @@
     display: inline-block;
     margin: 0;
     z-index: 0;
+    animation: slideInRight 0.8s ease-out 0.3s backwards;
 }
 
 /* Initial state of the description div (hidden) */
@@ -15,7 +16,7 @@
     height: 400px;
     width: 80%;
     display: inline-block;
-    background-color: #ffbb34dc;
+    background-color: #ff9500;
     position: absolute;
     top: 683px;
     right: 160px;
@@ -31,7 +32,8 @@
     transition: opacity 1s ease-in-out, transform 1s ease-in-out;
     /* Transition effect */
     margin-bottom: 20px;
-    box-shadow: 0px 5px 15px teal;
+    box-shadow: 0px 5px 15px rgba(255, 149, 0, 0.3);
+    animation: pulse 2s ease-in-out infinite;
 }
 #Hero-Area #description p {
     font-size: 24px;
@@ -47,7 +49,7 @@
 #Hero-Area #description h6 {
     margin: 0;
     padding: 0;
-    color: #273c75;
+    color: #ffffff;
 }
 #Hero-Area.show-description #description img {
     height: 100px;
