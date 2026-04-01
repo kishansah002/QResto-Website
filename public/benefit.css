@@ -4,7 +4,10 @@
     margin-top: auto;
     height: 800px;
     width: 100%;
-    background-color: #fafafa;
+    background:
+        radial-gradient(circle at 90% 5%, rgba(255, 149, 0, 0.08), transparent 30%),
+        radial-gradient(circle at 10% 25%, rgba(255, 149, 0, 0.06), transparent 30%),
+        var(--bg);
     display: flex;
     justify-content: center;
 }

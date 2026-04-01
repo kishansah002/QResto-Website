@@ -24,10 +24,7 @@ html {
 
 body {
     font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
-    background:
-        radial-gradient(circle at 90% 5%, rgba(255, 149, 0, 0.08), transparent 30%),
-        radial-gradient(circle at 10% 25%, rgba(255, 149, 0, 0.06), transparent 30%),
-        var(--bg);
+    background-color: rgba(255, 225, 199, 0.527);
     color: var(--text);
     line-height: 1.6;
     overflow-x: hidden;
@@ -278,7 +275,7 @@ body {
     height: auto;
     border-radius: var(--radius);
     border: 1px solid var(--line);
-    box-shadow: var(--shadow);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.252), 0 20px 40px rgba(0, 0, 0, 0.362);
 }
 
 .floating-card {
@@ -483,7 +480,11 @@ body {
     border-color: rgba(255, 149, 0, 0.62);
     transform: scale(1.02);
 }
-
+.product-three {
+  border: 1.5px solid rgba(249, 115, 22, 0.65) !important;
+  box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.12),
+              0 12px 30px rgba(249, 115, 22, 0.14) !important;
+}
 .badge {
     width: fit-content;
     background: rgba(255, 149, 0, 0.18);
@@ -559,38 +560,7 @@ body {
     width: 100%;
 }
 
-#footer {
-    margin-top: 5rem;
-    border-top: 1px solid var(--line);
-    background: rgba(255, 149, 0, 0.05);
-}
-
-.footer-wrap {
-    padding: 2.2rem 0;
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: 1.6fr 1fr 1fr 1fr;
-}
-
-.footer-brand img {
-    height: 46px;
-    width: auto;
-    margin-bottom: 0.55rem;
-}
-
-.footer-brand p,
-.footer-links a,
-.footer-contact a {
-    display: block;
-    color: var(--muted);
-    text-decoration: none;
-    margin-bottom: 0.35rem;
-}
-
-.footer-links h4,
-.footer-contact h4 {
-    margin-bottom: 0.55rem;
-}
+/* Footer is styled in footer.css */
 
 .reveal {
     opacity: 0;
@@ -746,8 +716,8 @@ body {
 }
 
 .card {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
-    border: 1px solid var(--line);
+    background-color: whitesmoke;
+    border: 3px solid var(--line);
     border-radius: var(--radius);
     padding: 1.2rem;
     transition: all 0.3s ease;
@@ -807,7 +777,7 @@ body {
 }
 
 .product:hover {
-    transform: scale(1.08) translateY(-10px);
+    transform: scale(1.03) translateY(-10px);
 }
 
 .nav-links a {

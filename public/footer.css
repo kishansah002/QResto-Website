@@ -1,120 +1,171 @@
-footer {
-    background-color: #333333;
-    color: #ffffff; 
+/* Footer Styles */
+
+#footer {
+    margin-top: 5rem;
+    background-color: #0F172A;
+    color: #ffffff;
+    border-top: 1px solid rgba(255, 149, 0, 0.2);
     padding: 0;
-    margin: 0;
-    height: 300px;
-    display: flex;
-    justify-content: center !important;
-    /* position: relative; */
-    /* overflow-y:inherit; */
 }
-footer div {
+
+.footer-wrap {
+    padding: 3rem 0;
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+/* Footer Brand Section */
+.footer-brand {
     display: flex;
-    width: 30%;
-    height: 90% !important;
     flex-direction: column;
-    background-color: #333333;
-    justify-content: center !important;
-    padding: 0;
+    gap: 0.8rem;
 }
-footer #contact {
-    background-color: #333333;
-    align-items: center;
+
+.footer-brand img {
+    height: 48px;
+    width: auto;
+    margin-bottom: 0.5rem;
+    opacity: 0.9;
+    transition: opacity 0.3s ease;
 }
-footer #contact h1,h2 {
-    filter: drop-shadow(3px 3px 3px rgb(94, 89, 89));
-    font-weight: lighter;
+
+.footer-brand img:hover {
+    opacity: 1;
 }
-footer #contact h2 {
-    font-size: 18px;
+
+.footer-brand p {
+    color: #b0b0b0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
 }
-footer #content {
-    align-items: center;
+
+.footer-brand-text {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #ff9500, #ffb84d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: all 0.3s ease;
 }
-footer #content img {
-    height: 20%;
-    width: 30%;
+
+.footer-brand-text:hover {
+    letter-spacing: 1px;
 }
-footer #impLinks a{
-    color: white;
+
+/* Footer Links & Contact Sections */
+.footer-contact,
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.footer-contact h4,
+.footer-links h4 {
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.3rem 0;
+    text-transform: capitalize;
+    letter-spacing: 0.5px;
+}
+
+.footer-contact a,
+.footer-links a {
+    color: #b0b0b0;
     text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    margin: 0;
+    display: inline-block;
 }
-/* Responsive Styles ........................................................*/
+
+.footer-contact a:hover,
+.footer-links a:hover {
+    color: #ff9500;
+    transform: translateX(4px);
+}
+
+.footer-links a {
+    position: relative;
+}
+
+.footer-links a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 2px;
+    background: #ff9500;
+    transition: width 0.3s ease;
+}
+
+.footer-links a:hover::before {
+    width: 100%;
+}
+
+/* Responsive Footer */
 @media (max-width: 1024px) {
-    footer {
-        height: auto;
-        padding: 20px;
-        flex-direction: column;
+    .footer-wrap {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        padding: 2.5rem 0;
     }
 
-    footer div {
-        width: 80%;
-        padding: 20px;
-    }
-
-    footer #contact h1 {
-        font-size: 2rem;
-    }
-
-    footer #contact h2 {
-        font-size: 1rem;
-    }
-
-    footer #content img {
-        height: 40px;
-        width: 40px;
+    .footer-brand {
+        grid-column: 1 / -1;
     }
 }
 
 @media (max-width: 768px) {
-    footer {
-        height: auto;
-        padding: 10px;
-        flex-direction: column;
+    #footer {
+        margin-top: 3rem;
     }
 
-    footer div {
-        width: 100%;
-        padding: 10px;
+    .footer-wrap {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 2rem 0;
     }
 
-    footer #contact h1 {
-        font-size: 1.5rem;
+    .footer-contact,
+    .footer-links {
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 149, 0, 0.2);
     }
 
-    footer #contact h2 {
-        font-size: 0.875rem;
-    }
-
-    footer #content img {
-        height: 30px;
-        width: 30px;
+    .footer-brand {
+        border-bottom: 1px solid rgba(255, 149, 0, 0.2);
+        padding-bottom: 1rem;
     }
 }
 
 @media (max-width: 480px) {
-    footer {
-        height: auto;
-        padding: 10px;
-        flex-direction: column;
+    .footer-wrap {
+        padding: 1.5rem 0;
+        gap: 1.2rem;
     }
 
-    footer div {
-        width: 100%;
-        padding: 10px;
+    .footer-contact h4,
+    .footer-links h4,
+    .footer-brand p {
+        font-size: 0.9rem;
     }
 
-    footer #contact h1 {
-        font-size: 1.25rem;
+    .footer-contact a,
+    .footer-links a {
+        font-size: 0.9rem;
     }
 
-    footer #contact h2 {
-        font-size: 0.75rem;
-    }
-
-    footer #content img {
-        height: 20px;
-        width: 20px;
+    .footer-brand img {
+        height: 40px;
     }
 }
