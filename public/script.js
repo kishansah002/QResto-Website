@@ -103,11 +103,23 @@ function setupRevealAnimations() {
 function setupContactForm() {
     const form = document.getElementById('contactForm');
     const formMessage = document.getElementById('formMessage');
+    const successModal = document.getElementById('successModal');
+    const okButton = document.getElementById('okButton');
+    
     if (!form) {
         return;
     }
 
     form.reset();
+
+    // Close modal when OK button is clicked
+    if (okButton) {
+        okButton.addEventListener('click', () => {
+            if (successModal) {
+                successModal.setAttribute('hidden', '');
+            }
+        });
+    }
 
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
@@ -159,7 +171,10 @@ function setupContactForm() {
                 throw new Error(result.error || 'There was an error submitting your inquiry.');
             }
 
-            setFormMessage(formMessage, 'Thank you. Our enterprise team will contact you shortly.', false);
+            // Show success modal
+            if (successModal) {
+                successModal.removeAttribute('hidden');
+            }
             form.reset();
         } catch (error) {
             setFormMessage(formMessage, error.message || 'Unable to submit right now. Please try again.', true);
