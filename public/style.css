@@ -716,7 +716,7 @@ body {
 }
 
 .card {
-    background-color: whitesmoke;
+    background-color: white;
     border: 3px solid var(--line);
     border-radius: var(--radius);
     padding: 1.2rem;
