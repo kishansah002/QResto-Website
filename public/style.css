@@ -469,7 +469,7 @@ body {
 }
 
 .live {
-    color: var(--accent);
+    color: green;
 }
 
 .soon {
