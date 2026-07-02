@@ -1,19 +1,25 @@
-#!/bin/bash
+name: Deploy
 
-set -e
+on:
+  push:
+    branches:
+      - main
 
-echo "===== Starting Deployment ====="
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
 
-cd /var/www/QResto-Website
+    steps:
+      - uses: actions/checkout@v4
 
-echo "Pulling latest code..."
-git pull origin main
-
-echo "Installing backend dependencies..."
-cd backend
-npm install
-
-echo "Restarting PM2..."
-pm2 restart qresto-website-backend
-
-echo "===== Deployment Successful ====="
+      - name: Deploy to Server
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          port: ${{ secrets.PORT }}
+          key: ${{ secrets.SSHKEY }}
+          script: |
+            cd /var/www/QResto-Website
+            chmod +x .scripts/deploy.sh
+            bash .scripts/deploy.sh
