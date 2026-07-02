@@ -1,31 +1,19 @@
-name: Deploy
+#!/bin/bash
 
-on:
-  push:
-    branches: ["main"]
-  pull_request:
-    branches: ["main"]
+set -e
 
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
+echo "===== Starting Deployment ====="
 
-      - name: Setup SSH key
-        run: |
-          echo "${{ secrets.SSHKEY }}" > /tmp/private_key
-          chmod 600 /tmp/private_key
-          # Optional: check key length for debugging
-          wc -l /tmp/private_key
+cd /var/www/QResto-Website
 
-      - name: Deploy to Server
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.HOST }}
-          username: ${{ secrets.USERNAME }}
-          port: ${{ secrets.PORT }}
-          key: ${{ secrets.SSHKEY }}
-          script: |
-            cd /var/www/QResto-Website
-            ./.scripts/deploy.sh
+echo "Pulling latest code..."
+git pull origin main
+
+echo "Installing backend dependencies..."
+cd backend
+npm install
+
+echo "Restarting PM2..."
+pm2 restart qresto-website-backend
+
+echo "===== Deployment Successful ====="
