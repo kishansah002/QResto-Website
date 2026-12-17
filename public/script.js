@@ -1,5 +1,5 @@
-const BACKEND_URL = 'https://qresto.in'; // production
-// const BACKEND_URL = 'http://localhost:3001'; // local
+// Same origin in production; port 5500 is the local Live Server setup
+const BACKEND_URL = window.location.port === '5500' ? 'http://localhost:3001' : '';
 
 document.addEventListener('DOMContentLoaded', () => {
     setupMobileMenu();
@@ -126,7 +126,7 @@ function setupContactForm() {
 
         const cafeName = document.getElementById('cafe-name').value.trim();
         const email = document.getElementById('email').value.trim();
-        const phone = document.getElementById('phone').value.trim();
+        const phone = document.getElementById('phone').value.replace(/[\s-]/g, '').replace(/^(\+91|91(?=\d{10}$)|0(?=\d{10}$))/, '');
         const city = document.getElementById('city').value.trim();
         const message = document.getElementById('message').value.trim();
 
@@ -156,6 +156,10 @@ function setupContactForm() {
             message
         };
 
+        const submitButton = form.querySelector('[type="submit"]');
+        submitButton.disabled = true;
+        setFormMessage(formMessage, '', false);
+
         try {
             const response = await fetch(`${BACKEND_URL}/submit-inquiry`, {
                 method: 'POST',
@@ -165,7 +169,7 @@ function setupContactForm() {
                 body: JSON.stringify(payload)
             });
 
-            const result = await response.json();
+            const result = await response.json().catch(() => ({}));
 
             if (!response.ok) {
                 throw new Error(result.error || 'There was an error submitting your inquiry.');
@@ -179,6 +183,8 @@ function setupContactForm() {
         } catch (error) {
             setFormMessage(formMessage, error.message || 'Unable to submit right now. Please try again.', true);
             console.error('Submit inquiry error:', error);
+        } finally {
+            submitButton.disabled = false;
         }
     });
 }
