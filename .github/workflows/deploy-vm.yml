@@ -1,0 +1,22 @@
+name: Deploy to VM
+
+# Runs on a self-hosted GitHub Actions runner on the VM, so GitHub never opens an SSH
+# connection to the server. It does nothing until the repository variable DEPLOY_VM is
+# "true" (Settings > Secrets and variables > Actions > Variables). See DEPLOY.md.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-vm
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.DEPLOY_VM == 'true'
+    runs-on: [self-hosted, qresto-vm]
+    timeout-minutes: 15
+    steps:
+      - name: Deploy
+        run: bash /var/www/qresto-website/deploy/scripts/deploy-vm.sh

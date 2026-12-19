@@ -3,12 +3,11 @@ module.exports = {
     {
       name: 'qrestowebsite',
       script: 'server.js',
-      cwd: '/var/www/QResto-Website/backend',
+      cwd: __dirname,
+      // Database settings come from the .env file in the repo root (see .env.example),
+      // never from this file, because the repository is public.
       env: {
-        DB_HOST: 'localhost',
-        DB_USER: 'qrestoUserVps',
-        DB_PASSWORD: 'QrestoSqlVps@02',
-        DB_NAME: 'qrestodatabase',
+        NODE_ENV: 'production',
         PORT: 3001
       }
     }
