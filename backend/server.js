@@ -33,7 +33,8 @@ app.use(express.urlencoded({ extended: false, limit: '10kb' }));
 
 // Serve frontend static files from 'public' folder
 app.use('/Graphics', express.static(path.join(__dirname, '../public/Graphics'), { maxAge: '7d' }));
-app.use(express.static(path.join(__dirname, '../public')));
+// extensions: '/privacy' serves privacy.html
+app.use(express.static(path.join(__dirname, '../public'), { extensions: ['html'] }));
 
 // Database connection pool
 const pool = mysql.createPool({
@@ -113,13 +114,13 @@ app.post('/submit-inquiry', inquiryLimit, (req, res) => {
   });
 });
 
-// SPA fallback: for any GET request not handled above, serve index.html
-app.get('*', (req, res) => {
-  // Missing files should be a real 404, not the home page
-  if (path.extname(req.path)) {
-    return res.status(404).send('Not found');
+// Anything not served above is a real 404 with a page that leads back home.
+// The site is one page, so unknown paths must not silently show the home page.
+app.use((req, res) => {
+  if (req.method === 'GET' || req.method === 'HEAD') {
+    return res.status(404).sendFile(path.join(__dirname, '../public/404.html'));
   }
-  res.sendFile(path.join(__dirname, '../public/index.html'));
+  res.status(404).json({ error: 'Not found' });
 });
 
 // Start the server
