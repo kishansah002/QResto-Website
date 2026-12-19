@@ -430,6 +430,12 @@ body {
     line-height: 1.1;
 }
 
+.plan-pricing .price-period {
+    color: #555555;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
 .plan-intro {
     color: #333333;
     font-size: 0.95rem;

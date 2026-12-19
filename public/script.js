@@ -30,6 +30,10 @@ function setupPricingSelector() {
                 return;
             }
             amountEl.textContent = `₹${priceValue}`;
+            const periodEl = pricingBlock.querySelector('.price-period');
+            if (periodEl) {
+                periodEl.textContent = month === '1' ? 'per month' : `for ${month} months`;
+            }
         };
 
         monthButtons.forEach((button) => {
