@@ -652,6 +652,8 @@ html:not(.js) .dur.on { background: var(--grad); }
     .hero { padding: 110px 0 60px; }
     .hero-title { font-size: clamp(3.6rem, 16vw, 5rem); }
     .hero-visual { --s: .72; }
+    .f-kitchen { right: -8px; width: 164px; }
+    .f-order { left: 0; }
     .scroll-hint { display: none; }
     .btn-lg { width: 100%; }
 
