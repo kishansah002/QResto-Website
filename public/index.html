@@ -7,6 +7,7 @@
     <title>QResto | QR Menu, Table Ordering, Kitchen and Waiter App for Restaurants</title>
     <meta name="description"
         content="QResto runs your restaurant from one scan: QR digital menu, table ordering, kitchen screen, fast billing, sales reports and a built-in waiter app. Plans from ₹99 a month with a 1-month free trial.">
+    <meta name="qresto-api" content="https://api.qresto.in">
     <link rel="canonical" href="https://qresto.in/">
     <meta name="theme-color" content="#0c0a09">
     <link rel="icon" type="image/png" href="Graphics/web/favicon.png">
@@ -584,6 +585,11 @@
 
                 <div class="form-card" data-reveal>
                     <form id="contactForm" novalidate>
+                        <!-- Hidden from people; bots fill it in and their message is dropped -->
+                        <div class="hp-field" aria-hidden="true">
+                            <label for="website">Leave this empty</label>
+                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                        </div>
                         <div class="field">
                             <input type="text" id="cafe-name" name="cafe_name" maxlength="100"
                                 autocomplete="organization" placeholder=" " required>

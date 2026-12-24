@@ -629,6 +629,9 @@ html:not(.js) .dur.on { background: var(--grad); }
     background: linear-gradient(180deg, rgba(255, 138, 31, .14), transparent 80%); -webkit-background-clip: text; background-clip: text;
 }
 
+/* Spam trap in the contact form: off screen, never seen or tabbed to */
+.hp-field { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 1080px) {
     .nav-links { display: none; }

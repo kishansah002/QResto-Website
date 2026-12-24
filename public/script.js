@@ -315,21 +315,15 @@ function setupContactForm() {
             return;
         }
 
-        const payload = { cafe_name: cafeName, email, phone, city, message };
+        // Hidden box that only bots fill in; sent as is so the server can drop those
+        const website = form.querySelector('[name="website"]')?.value || '';
+        const payload = { cafe_name: cafeName, email, phone, city, message, website };
         const submitButton = form.querySelector('[type="submit"]');
         submitButton.disabled = true;
         setFormMessage(formMessage, '', false);
 
         try {
-            const response = await fetch(`${BACKEND_URL}/submit-inquiry`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            });
-            const result = await response.json().catch(() => ({}));
-            if (!response.ok) {
-                throw new Error(result.error || 'There was an error submitting your inquiry.');
-            }
+            await sendEnquiry(payload);
             successModal?.removeAttribute('hidden');
             okButton?.focus();
             form.reset();
@@ -340,6 +334,46 @@ function setupContactForm() {
             submitButton.disabled = false;
         }
     });
+}
+
+// QResto app server: messages sent here show up in the admin panel under Enquiries.
+// Set in <meta name="qresto-api"> so a test copy can point somewhere else.
+const ENQUIRY_API = (document.querySelector('meta[name="qresto-api"]')?.content || '').replace(/\/+$/, '');
+
+async function postJson(url, payload) {
+    const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    });
+    const result = await response.json().catch(() => ({}));
+    return { response, result };
+}
+
+/**
+ * Sends the contact form to the app server, which alerts the admin panel. If that server
+ * can't be reached or isn't set up for messages yet, it falls back to the website's own
+ * endpoint, so a message is never lost while the app server is being set up.
+ */
+async function sendEnquiry(payload) {
+    if (ENQUIRY_API) {
+        try {
+            const { response, result } = await postJson(`${ENQUIRY_API}/api/enquiries`, payload);
+            if (response.ok) return;
+            // 400 (bad input) and 429 (too many) are real answers: show them
+            if (response.status === 400 || response.status === 429) {
+                throw new Error(result.error || 'There was an error submitting your inquiry.');
+            }
+        } catch (error) {
+            if (error instanceof Error && !(error instanceof TypeError)) throw error;
+            // TypeError: network or CORS failure, so try the fallback below
+        }
+    }
+    const { cafe_name, email, phone, city, message } = payload;
+    const { response, result } = await postJson(`${BACKEND_URL}/submit-inquiry`, { cafe_name, email, phone, city, message });
+    if (!response.ok) {
+        throw new Error(result.error || 'There was an error submitting your inquiry.');
+    }
 }
 
 function setFormMessage(target, message, isError) {
