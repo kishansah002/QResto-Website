@@ -159,14 +159,18 @@ function setupPricing() {
 
     const animateNumber = (el, to) => {
         const from = Number(String(el.textContent).replace(/[^\d]/g, '')) || 0;
+        el.dataset.target = String(to);
         if (reduceMotion || from === to) { el.textContent = rupees(to); return; }
-        const start = performance.now();
+        let start = null;
         const dur = 550;
         const step = (now) => {
-            const t = Math.min(1, (now - start) / dur);
+            if (start === null) start = now;
+            const t = Math.max(0, Math.min(1, (now - start) / dur));
             const eased = 1 - Math.pow(1 - t, 3);
+            if (el.dataset.target !== String(to)) return;
             el.textContent = rupees(from + (to - from) * eased);
             if (t < 1) requestAnimationFrame(step);
+            else el.textContent = rupees(to);
         };
         requestAnimationFrame(step);
         el.classList.remove('bump');

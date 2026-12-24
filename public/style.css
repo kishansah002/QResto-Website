@@ -129,7 +129,7 @@ button { font: inherit; color: inherit; }
 @keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
 
 /* ---------- sections ---------- */
-.section { position: relative; padding: 120px 0; }
+.section { position: relative; padding: 110px 0; }
 .section-head { max-width: 760px; margin: 0 auto 56px; text-align: center; }
 .section-head.left { text-align: left; margin: 0; }
 .section-head h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); font-weight: 800; }
@@ -273,7 +273,7 @@ button { font: inherit; color: inherit; }
 .f-order { left: -18px; top: 240px; transform: translateZ(80px); opacity: 0; animation: orderIn 8s 2s infinite, bob 6s ease-in-out infinite; }
 @keyframes orderIn { 0%, 24% { opacity: 0; scale: .85; } 30%, 92% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 1; } }
 .live-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); flex: none; animation: ping 1.6s infinite; }
-.f-kitchen { right: -10px; top: 110px; display: block; width: 180px; transform: translateZ(70px); animation-delay: -3s; }
+.f-kitchen { right: -44px; top: 96px; display: block; width: 180px; transform: translateZ(70px); animation-delay: -3s; }
 .fk-head { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
 .fk-head .ico { color: var(--o1); }
 .fk-tag { margin-left: auto; font-size: .62rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: rgba(255, 194, 75, .16); color: var(--o1); }
@@ -472,6 +472,7 @@ button { font: inherit; color: inherit; }
 @keyframes blink { 50% { opacity: .2; } }
 
 .art-chart { gap: 10px; align-items: flex-end !important; height: 170px; padding: 10px 0 0 !important; }
+.tile.wide .art-chart { align-self: flex-end; flex: 1; height: 180px; }
 .art-chart span { flex: 1; max-width: 36px; height: var(--h); border-radius: 10px 10px 4px 4px; background: linear-gradient(180deg, var(--o1), rgba(255, 138, 31, .25)); transform-origin: bottom; transform: scaleY(.1); transition: transform 1s var(--ease); }
 .art-chart span:nth-child(6) { background: var(--grad); box-shadow: 0 0 30px -6px var(--o2); }
 .in .art-chart span { transform: none; }
@@ -494,7 +495,7 @@ html:not(.js) .art-chart span { transform: none; }
 .ticks li { display: flex; gap: 10px; color: var(--muted); font-size: .95rem; line-height: 1.45; }
 .ticks .ico { margin-top: 2px; color: var(--green); }
 
-.waiters-visual { position: relative; display: flex; justify-content: center; padding: 20px 0 70px; }
+.waiters-visual { position: relative; display: flex; justify-content: center; padding: 20px 0 110px; }
 .w-phone { width: 270px; border-radius: 36px; padding: 40px 14px 18px; background: linear-gradient(160deg, #2a241f, #0f0d0b); box-shadow: 0 40px 80px -30px #000, 0 0 0 1px rgba(255, 255, 255, .12), inset 0 0 0 2px #000; display: grid; gap: 10px; }
 .w-top { display: flex; justify-content: space-between; align-items: baseline; padding: 0 6px 4px; }
 .w-top b { font-family: var(--display); font-size: 1.2rem; }
@@ -514,7 +515,7 @@ html:not(.js) .art-chart span { transform: none; }
 .gb { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 99px; background: var(--grad); color: #1a0e02; font-weight: 800; box-shadow: 0 16px 40px -12px rgba(255, 122, 26, .8); }
 .ripple { position: absolute; inset: 0; border-radius: 99px; border: 2px solid rgba(255, 138, 31, .6); animation: rip 2.4s ease-out infinite; }
 .r2 { animation-delay: .8s; } .r3 { animation-delay: 1.6s; }
-@keyframes rip { from { transform: scale(1); opacity: .8; } to { transform: scale(1.8, 2.4); opacity: 0; } }
+@keyframes rip { from { transform: scale(1); opacity: .8; } to { transform: scale(1.35, 1.9); opacity: 0; } }
 
 /* ---------- PRICING ---------- */
 .duration { position: relative; display: flex; width: max-content; max-width: 100%; margin: 0 auto 44px; padding: 5px; border-radius: 99px; background: var(--card-2); box-shadow: inset 0 0 0 1px var(--line-2); }
