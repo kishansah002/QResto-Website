@@ -1,129 +1,281 @@
+// QResto website: menu, scroll motion, pricing toggle and contact form.
 // Same origin in production; port 5500 is the local Live Server setup
 const BACKEND_URL = window.location.port === '5500' ? 'http://localhost:3001' : '';
 
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+document.documentElement.classList.add('js');
+
 document.addEventListener('DOMContentLoaded', () => {
     setupMobileMenu();
-    setupRevealAnimations();
-    setupPricingSelector();
+    setupScrollEffects();
+    setupReveal();
+    setupPauseOffscreen();
+    setupFlowStory();
+    setupPricing();
+    setupPointerEffects();
     setupContactForm();
 });
 
-function setupPricingSelector() {
-    const planCards = document.querySelectorAll('.pricing-grid .product');
-
-    if (!planCards.length) {
-        return;
-    }
-
-    planCards.forEach((card) => {
-        const monthButtons = card.querySelectorAll('.month-chip');
-        const pricingBlock = card.querySelector('.plan-pricing');
-
-        if (!monthButtons.length || !pricingBlock) {
-            return;
-        }
-
-        const updatePrice = (month) => {
-            const priceValue = pricingBlock.getAttribute(`data-${month}`);
-            const amountEl = pricingBlock.querySelector('.price-amount');
-            if (!priceValue || !amountEl) {
-                return;
-            }
-            amountEl.textContent = `₹${priceValue}`;
-            const periodEl = pricingBlock.querySelector('.price-period');
-            if (periodEl) {
-                periodEl.textContent = month === '1' ? 'per month' : `for ${month} months`;
-            }
-        };
-
-        monthButtons.forEach((button) => {
-            button.addEventListener('click', () => {
-                const selectedMonth = button.getAttribute('data-month');
-                if (!selectedMonth) {
-                    return;
-                }
-
-                monthButtons.forEach((btn) => {
-                    const isActive = btn === button;
-                    btn.classList.toggle('active', isActive);
-                    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
-                });
-
-                updatePrice(selectedMonth);
-            });
-        });
-
-        updatePrice('1');
-    });
-}
-
+/* ---------- mobile menu ---------- */
 function setupMobileMenu() {
     const toggleBtn = document.querySelector('.menu-toggle');
     const mobileMenu = document.getElementById('mobile-menu');
+    if (!toggleBtn || !mobileMenu) return;
 
-    if (!toggleBtn || !mobileMenu) {
-        return;
-    }
+    const setOpen = (open) => {
+        if (open) mobileMenu.removeAttribute('hidden');
+        else mobileMenu.setAttribute('hidden', '');
+        toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggleBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        document.querySelector('.site-header')?.classList.toggle('menu-open', open);
+    };
 
-    toggleBtn.addEventListener('click', () => {
-        const isOpen = !mobileMenu.hasAttribute('hidden');
-        if (isOpen) {
-            mobileMenu.setAttribute('hidden', '');
-            toggleBtn.setAttribute('aria-expanded', 'false');
-        } else {
-            mobileMenu.removeAttribute('hidden');
-            toggleBtn.setAttribute('aria-expanded', 'true');
-        }
-    });
-
-    mobileMenu.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-            mobileMenu.setAttribute('hidden', '');
-            toggleBtn.setAttribute('aria-expanded', 'false');
-        });
-    });
+    toggleBtn.addEventListener('click', () => setOpen(mobileMenu.hasAttribute('hidden')));
+    mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
 }
 
-function setupRevealAnimations() {
-    const revealItems = document.querySelectorAll('.reveal, .stepBox, .benefits, .product, .Answers-contents');
-    if (!revealItems.length) {
+/* ---------- header, progress bar, active link ---------- */
+function setupScrollEffects() {
+    const header = document.querySelector('.site-header');
+    const bar = document.querySelector('.scroll-progress');
+    const links = [...document.querySelectorAll('.nav-links a')];
+    const sections = links
+        .map((a) => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+    let ticking = false;
+
+    const update = () => {
+        ticking = false;
+        const y = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        header?.classList.toggle('scrolled', y > 20);
+        if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+
+        let current = null;
+        sections.forEach((sec) => { if (sec.getBoundingClientRect().top < window.innerHeight * 0.4) current = sec; });
+        links.forEach((a) => a.classList.toggle('active', current && a.getAttribute('href') === `#${current.id}`));
+    };
+
+    window.addEventListener('scroll', () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+}
+
+/* ---------- reveal on scroll, with a small stagger inside grids ---------- */
+function setupReveal() {
+    const items = document.querySelectorAll('[data-reveal]');
+    if (!items.length) return;
+
+    document.querySelectorAll('.bento, .plans').forEach((group) => {
+        [...group.children].forEach((child, i) => child.style.setProperty('--d', `${(i % 4) * 0.08}s`));
+    });
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('in'));
         return;
     }
 
     const observer = new IntersectionObserver((entries, obs) => {
         entries.forEach((entry) => {
             if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
+                entry.target.classList.add('in');
                 obs.unobserve(entry.target);
             }
         });
-    }, {
-        threshold: 0.12
-    });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
 
-    revealItems.forEach((item) => observer.observe(item));
+    items.forEach((el) => observer.observe(el));
 }
 
+/* ---------- stop looping animations that are off screen (saves battery on phones) ---------- */
+function setupPauseOffscreen() {
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    const blocks = document.querySelectorAll('.hero, .marquee, #flow, #features, #waiters, #pricing, .partner, .final-cta');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => entry.target.classList.toggle('anim-off', !entry.isIntersecting));
+    }, { rootMargin: '100px 0px' });
+    blocks.forEach((el) => observer.observe(el));
+}
+
+/* ---------- "How it works": the step nearest the reading line drives the stage ---------- */
+function setupFlowStory() {
+    const steps = [...document.querySelectorAll('.flow-step')];
+    const stage = document.querySelector('.flow-stage');
+    const dots = [...document.querySelectorAll('.flow-dots i')];
+    if (!steps.length || !stage) return;
+
+    let active = '1';
+    let ticking = false;
+
+    const setActive = (n) => {
+        if (n === active) return;
+        active = n;
+        stage.dataset.active = n;
+        steps.forEach((s) => s.classList.toggle('is-active', s.dataset.step === n));
+        dots.forEach((d) => d.classList.toggle('on', d.dataset.dot === n));
+    };
+
+    const update = () => {
+        ticking = false;
+        const narrow = window.innerWidth <= 760;
+        const line = window.innerHeight * (narrow ? 0.72 : 0.5);
+        let best = steps[0];
+        let bestDist = Infinity;
+        steps.forEach((step) => {
+            const r = step.getBoundingClientRect();
+            const anchor = narrow ? r.top + 60 : r.top + r.height / 2;
+            const dist = Math.abs(anchor - line);
+            if (dist < bestDist) { bestDist = dist; best = step; }
+        });
+        setActive(best.dataset.step);
+    };
+
+    window.addEventListener('scroll', () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+}
+
+/* ---------- pricing: one period switch for all plans ---------- */
+function setupPricing() {
+    const wrap = document.querySelector('.duration');
+    const buttons = [...document.querySelectorAll('.dur')];
+    const pill = document.querySelector('.dur-pill');
+    const plans = [...document.querySelectorAll('.plan[data-prices]')];
+    if (!wrap || !buttons.length || !plans.length) return;
+
+    const rupees = (n) => Math.round(n).toLocaleString('en-IN');
+
+    const movePill = (btn) => {
+        if (!pill) return;
+        pill.style.left = `${btn.offsetLeft}px`;
+        pill.style.width = `${btn.offsetWidth}px`;
+    };
+
+    const animateNumber = (el, to) => {
+        const from = Number(String(el.textContent).replace(/[^\d]/g, '')) || 0;
+        if (reduceMotion || from === to) { el.textContent = rupees(to); return; }
+        const start = performance.now();
+        const dur = 550;
+        const step = (now) => {
+            const t = Math.min(1, (now - start) / dur);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = rupees(from + (to - from) * eased);
+            if (t < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+        el.classList.remove('bump');
+        void el.offsetWidth;
+        el.classList.add('bump');
+    };
+
+    const show = (months) => {
+        plans.forEach((plan) => {
+            let prices;
+            try { prices = JSON.parse(plan.dataset.prices); } catch { return; }
+            const total = Number(prices[months]);
+            const monthly = Number(prices['1']);
+            if (!total) return;
+            animateNumber(plan.querySelector('.amt'), total);
+            plan.querySelector('.per').textContent = months === '1' ? '/ month' : `/ ${months} months`;
+            const note = plan.querySelector('.price-note');
+            if (months === '1') {
+                note.innerHTML = '&nbsp;';
+            } else {
+                const perMonth = total / Number(months);
+                const save = Math.round((1 - total / (monthly * Number(months))) * 100);
+                note.textContent = `₹${rupees(perMonth)} a month${save > 0 ? ` · save ${save}%` : ''}`;
+            }
+        });
+    };
+
+    buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            buttons.forEach((b) => {
+                const on = b === btn;
+                b.classList.toggle('on', on);
+                b.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+            movePill(btn);
+            show(btn.dataset.months);
+        });
+    });
+
+    const placeActive = () => movePill(buttons.find((b) => b.classList.contains('on')) || buttons[0]);
+    placeActive();
+    window.addEventListener('resize', placeActive);
+    if (document.fonts?.ready) document.fonts.ready.then(placeActive);
+}
+
+/* ---------- desktop-only pointer effects: card spotlight, hero tilt, glow, magnetic buttons ---------- */
+function setupPointerEffects() {
+    if (!finePointer || reduceMotion) return;
+
+    document.querySelectorAll('.spot').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+            card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        });
+    });
+
+    const hero = document.querySelector('.hero');
+    const tilt = document.querySelector('.tilt');
+    if (hero && tilt) {
+        hero.addEventListener('pointermove', (e) => {
+            const r = hero.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            tilt.style.setProperty('--ry', `${x * 12}deg`);
+            tilt.style.setProperty('--rx', `${-y * 10}deg`);
+        });
+        hero.addEventListener('pointerleave', () => {
+            tilt.style.setProperty('--ry', '0deg');
+            tilt.style.setProperty('--rx', '0deg');
+        });
+    }
+
+    const glow = document.querySelector('.cursor-glow');
+    if (glow) {
+        let gx = 0; let gy = 0; let raf = 0;
+        window.addEventListener('pointermove', (e) => {
+            gx = e.clientX; gy = e.clientY;
+            glow.classList.add('on');
+            if (!raf) raf = requestAnimationFrame(() => { raf = 0; glow.style.transform = `translate(${gx}px, ${gy}px)`; });
+        }, { passive: true });
+        document.addEventListener('pointerleave', () => glow.classList.remove('on'));
+    }
+
+    document.querySelectorAll('.magnetic').forEach((btn) => {
+        btn.addEventListener('pointermove', (e) => {
+            const r = btn.getBoundingClientRect();
+            const x = e.clientX - r.left - r.width / 2;
+            const y = e.clientY - r.top - r.height / 2;
+            btn.style.translate = `${x * 0.18}px ${y * 0.3}px`;
+        });
+        btn.addEventListener('pointerleave', () => { btn.style.translate = ''; });
+    });
+}
+
+/* ---------- contact form (posts to /submit-inquiry, same as before) ---------- */
 function setupContactForm() {
     const form = document.getElementById('contactForm');
     const formMessage = document.getElementById('formMessage');
     const successModal = document.getElementById('successModal');
     const okButton = document.getElementById('okButton');
-    
-    if (!form) {
-        return;
-    }
+    if (!form) return;
 
     form.reset();
 
-    // Close modal when OK button is clicked
-    if (okButton) {
-        okButton.addEventListener('click', () => {
-            if (successModal) {
-                successModal.setAttribute('hidden', '');
-            }
-        });
-    }
+    const closeModal = () => successModal?.setAttribute('hidden', '');
+    okButton?.addEventListener('click', closeModal);
+    successModal?.addEventListener('click', (e) => { if (e.target === successModal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
@@ -141,25 +293,16 @@ function setupContactForm() {
             setFormMessage(formMessage, 'Please fill all required fields.', true);
             return;
         }
-
         if (!emailPattern.test(email)) {
             setFormMessage(formMessage, 'Please enter a valid email address.', true);
             return;
         }
-
         if (!phonePattern.test(phone)) {
             setFormMessage(formMessage, 'Please enter a valid 10-digit phone number.', true);
             return;
         }
 
-        const payload = {
-            cafe_name: cafeName,
-            email,
-            phone,
-            city,
-            message
-        };
-
+        const payload = { cafe_name: cafeName, email, phone, city, message };
         const submitButton = form.querySelector('[type="submit"]');
         submitButton.disabled = true;
         setFormMessage(formMessage, '', false);
@@ -167,22 +310,15 @@ function setupContactForm() {
         try {
             const response = await fetch(`${BACKEND_URL}/submit-inquiry`, {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
             });
-
             const result = await response.json().catch(() => ({}));
-
             if (!response.ok) {
                 throw new Error(result.error || 'There was an error submitting your inquiry.');
             }
-
-            // Show success modal
-            if (successModal) {
-                successModal.removeAttribute('hidden');
-            }
+            successModal?.removeAttribute('hidden');
+            okButton?.focus();
             form.reset();
         } catch (error) {
             setFormMessage(formMessage, error.message || 'Unable to submit right now. Please try again.', true);
@@ -194,9 +330,7 @@ function setupContactForm() {
 }
 
 function setFormMessage(target, message, isError) {
-    if (!target) {
-        return;
-    }
+    if (!target) return;
     target.textContent = message;
-    target.style.color = isError ? '#ff8a8a' : '#4be3c2';
+    target.style.color = isError ? '#ff8a8a' : '#3ddc97';
 }
