@@ -18,6 +18,15 @@ document.addEventListener('DOMContentLoaded', () => {
     setupContactForm();
 });
 
+// Links like /#pricing from other pages can land in the wrong place while the
+// font and animations settle, so jump to the section again once the page has loaded.
+window.addEventListener('load', () => {
+    if (!location.hash || location.hash.length < 2) return;
+    let target = null;
+    try { target = document.querySelector(location.hash); } catch (e) { return; }
+    if (target) target.scrollIntoView({ block: 'start' });
+});
+
 /* ---------- mobile menu ---------- */
 function setupMobileMenu() {
     const toggleBtn = document.querySelector('.menu-toggle');
