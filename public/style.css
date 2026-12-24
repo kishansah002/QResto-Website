@@ -671,8 +671,14 @@ html:not(.js) .dur.on { background: var(--grad); }
     .scene > * { zoom: .72; }
     .s3 > * { zoom: .7; }
     .flow-dots { margin-top: 12px; gap: 4px; }
-    .flow-dots i { cursor: pointer; width: 8px; height: 8px; box-sizing: content-box; padding: 8px 6px; background-clip: content-box; }
-    .flow-dots i.on { width: 28px; }
+    /* bigger tap area around each dot; the dot itself is drawn by ::before */
+    .flow-dots i, .flow-dots i.on { position: relative; cursor: pointer; width: 22px; height: 24px; background: none; border-radius: 0; }
+    .flow-dots i.on { width: 42px; }
+    .flow-dots i::before {
+        content: ""; position: absolute; left: 7px; right: 7px; top: 8px; height: 8px; border-radius: 8px;
+        background: var(--line-2); transition: background .4s;
+    }
+    .flow-dots i.on::before { background: var(--o2); }
     .flow-steps {
         display: flex; align-items: flex-start; overflow-x: auto; overscroll-behavior-x: contain;
         scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
