@@ -121,7 +121,8 @@ function setupFlowStory() {
     // Phones: the steps are cards you swipe sideways. Tablet and desktop: the page scroll drives it.
     const phone = window.matchMedia('(max-width: 760px)');
     let active = '1';
-    let ticking = false;
+    let pageTicking = false;
+    let trackTicking = false;
 
     const setActive = (n) => {
         if (n === active) return;
@@ -133,7 +134,7 @@ function setupFlowStory() {
 
     // Desktop and tablet: the step nearest the middle of the screen
     const updateFromPage = () => {
-        ticking = false;
+        pageTicking = false;
         if (phone.matches) return;
         const line = window.innerHeight * 0.5;
         let best = steps[0];
@@ -153,7 +154,7 @@ function setupFlowStory() {
         return Math.max(0, Math.min(steps.length - 1, Math.round(track.scrollLeft / (width + gap))));
     };
     const updateFromTrack = () => {
-        ticking = false;
+        trackTicking = false;
         if (phone.matches) setActive(steps[indexFromTrack()].dataset.step);
     };
     const goTo = (index) => {
@@ -162,14 +163,28 @@ function setupFlowStory() {
     };
 
     window.addEventListener('scroll', () => {
-        if (!ticking) { ticking = true; requestAnimationFrame(updateFromPage); }
+        if (!pageTicking) { pageTicking = true; requestAnimationFrame(updateFromPage); }
     }, { passive: true });
     track.addEventListener('scroll', () => {
-        if (!ticking) { ticking = true; requestAnimationFrame(updateFromTrack); }
+        if (!trackTicking) { trackTicking = true; requestAnimationFrame(updateFromTrack); }
     }, { passive: true });
 
-    // Phone: tap a dot to jump to that step
-    dots.forEach((dot, i) => dot.addEventListener('click', () => { if (phone.matches) goTo(i); }));
+    // Phone: tap a dot to jump to that step (the dots are only buttons on phone)
+    const labelDots = () => dots.forEach((dot, i) => {
+        if (phone.matches) {
+            dot.setAttribute('role', 'button');
+            dot.setAttribute('tabindex', '0');
+            dot.setAttribute('aria-label', `Show step ${i + 1}`);
+        } else {
+            ['role', 'tabindex', 'aria-label'].forEach((a) => dot.removeAttribute(a));
+        }
+    });
+    dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => { if (phone.matches) goTo(i); });
+        dot.addEventListener('keydown', (e) => {
+            if (phone.matches && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); goTo(i); }
+        });
+    });
 
     // Phone: a sideways swipe on the screen above changes the step too (up and down still scrolls the page)
     let startX = 0;
@@ -194,7 +209,8 @@ function setupFlowStory() {
 
     const refresh = () => (phone.matches ? updateFromTrack() : updateFromPage());
     window.addEventListener('resize', refresh);
-    phone.addEventListener?.('change', () => { track.scrollLeft = 0; refresh(); });
+    phone.addEventListener?.('change', () => { track.scrollLeft = 0; labelDots(); refresh(); });
+    labelDots();
     refresh();
 }
 
