@@ -95,6 +95,7 @@ button { font: inherit; color: inherit; }
     position: fixed; inset: 0 0 auto 0; z-index: 50;
     transition: background .3s, box-shadow .3s, backdrop-filter .3s;
 }
+.site-header.menu-open { background: rgba(12, 10, 9, .96); }
 .site-header.scrolled {
     background: rgba(12, 10, 9, .72);
     backdrop-filter: blur(14px) saturate(140%);
@@ -645,7 +646,8 @@ html:not(.js) .dur.on { background: var(--grad); }
     .section { padding: 84px 0; }
     .section-head { margin-bottom: 40px; }
     .link-quiet, .nav-actions .btn-sm { display: none; }
-    .hero { padding: 110px 0 70px; }
+    .hero { padding: 110px 0 60px; }
+    .hero-title { font-size: clamp(3.6rem, 16vw, 5rem); }
     .hero-visual { --s: .72; }
     .scroll-hint { display: none; }
     .btn-lg { width: 100%; }
@@ -656,16 +658,16 @@ html:not(.js) .dur.on { background: var(--grad); }
     .flow-stage { height: 330px; border-radius: 24px; }
     .scene { padding: 16px; gap: 14px; }
     .scene > * { zoom: .72; }
-    .s3 > * { zoom: .64; }
+    .s3 > * { zoom: .7; }
     .flow-dots { margin-top: 10px; }
-    .flow-step, .flow-step:first-child, .flow-step:last-child { min-height: 52vh; justify-content: flex-start; padding: 26px 0; }
+    .flow-step, .flow-step:first-child, .flow-step:last-child { min-height: 44vh; justify-content: flex-start; padding: 34px 0 20px; }
 
     .bento { grid-template-columns: 1fr; }
     .tile.wide { grid-column: auto; flex-direction: column; }
     .tile.wide .art { padding-top: 18px; }
     .tier-cards { grid-template-columns: 1fr; }
     .plans { grid-template-columns: 1fr; }
-    .plan.featured { grid-column: auto; order: -1; }
+    .plan.featured { grid-column: auto; }
     .dur { padding: 9px 12px; font-size: .85rem; }
     .partner-card { flex-direction: column; align-items: flex-start; padding: 28px; }
     .partner-card .btn { width: 100%; }
