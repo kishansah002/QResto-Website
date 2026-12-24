@@ -333,6 +333,9 @@ button { font: inherit; color: inherit; }
 .flow-dots { display: flex; gap: 8px; justify-content: center; margin-top: 16px; }
 .flow-dots i { width: 8px; height: 8px; border-radius: 8px; background: var(--line-2); transition: width .4s var(--ease), background .4s; }
 .flow-dots i.on { width: 28px; background: var(--o2); }
+.flow-swipe-hint { display: none; align-items: center; justify-content: center; gap: 6px; margin: 8px 0 0; font-size: .82rem; color: var(--muted); }
+.flow-swipe-hint .ico { width: 14px; height: 14px; animation: nudge 1.6s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateX(4px); } }
 
 .scene {
     position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 22px; padding: 30px;
@@ -660,16 +663,28 @@ html:not(.js) .dur.on { background: var(--grad); }
     .scroll-hint { display: none; }
     .btn-lg { width: 100%; }
 
-    /* flow: stage sticks to the top, steps scroll under it */
+    /* flow on phones: the screen on top, the steps below as cards you swipe left and right */
     .flow-grid { grid-template-columns: 1fr; gap: 0; }
-    .flow-stage-wrap { order: -1; top: 70px; z-index: 2; padding: 10px 0 12px; background: var(--bg); }
-    .flow-stage-wrap::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 36px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
-    .flow-stage { height: 330px; border-radius: 24px; }
+    .flow-stage-wrap { order: -1; position: relative; top: auto; }
+    .flow-stage { height: 330px; border-radius: 24px; touch-action: pan-y; }
     .scene { padding: 16px; gap: 14px; }
     .scene > * { zoom: .72; }
     .s3 > * { zoom: .7; }
-    .flow-dots { margin-top: 10px; }
-    .flow-step, .flow-step:first-child, .flow-step:last-child { min-height: 44vh; justify-content: flex-start; padding: 34px 0 20px; }
+    .flow-dots { margin-top: 12px; gap: 4px; }
+    .flow-dots i { cursor: pointer; width: 8px; height: 8px; box-sizing: content-box; padding: 8px 6px; background-clip: content-box; }
+    .flow-dots i.on { width: 28px; }
+    .flow-steps {
+        display: flex; align-items: flex-start; overflow-x: auto; overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+        margin: 0 calc(var(--gut, 20px) * -1); padding: 0 var(--gut, 20px); scroll-padding: 0 var(--gut, 20px); gap: 16px;
+    }
+    .flow-steps::-webkit-scrollbar { display: none; }
+    .flow-step, .flow-step:first-child, .flow-step:last-child {
+        flex: 0 0 100%; min-height: 0; justify-content: flex-start; padding: 22px 0 8px;
+        scroll-snap-align: start; scroll-snap-stop: always; opacity: .35;
+    }
+    .flow-step.is-active { opacity: 1; }
+    .flow-swipe-hint { display: flex; }
 
     .bento { grid-template-columns: 1fr; }
     .tile.wide { grid-column: auto; flex-direction: column; }

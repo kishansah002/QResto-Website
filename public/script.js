@@ -115,8 +115,11 @@ function setupFlowStory() {
     const steps = [...document.querySelectorAll('.flow-step')];
     const stage = document.querySelector('.flow-stage');
     const dots = [...document.querySelectorAll('.flow-dots i')];
-    if (!steps.length || !stage) return;
+    const track = document.querySelector('.flow-steps');
+    if (!steps.length || !stage || !track) return;
 
+    // Phones: the steps are cards you swipe sideways. Tablet and desktop: the page scroll drives it.
+    const phone = window.matchMedia('(max-width: 760px)');
     let active = '1';
     let ticking = false;
 
@@ -128,26 +131,71 @@ function setupFlowStory() {
         dots.forEach((d) => d.classList.toggle('on', d.dataset.dot === n));
     };
 
-    const update = () => {
+    // Desktop and tablet: the step nearest the middle of the screen
+    const updateFromPage = () => {
         ticking = false;
-        const narrow = window.innerWidth <= 760;
-        const line = window.innerHeight * (narrow ? 0.72 : 0.5);
+        if (phone.matches) return;
+        const line = window.innerHeight * 0.5;
         let best = steps[0];
         let bestDist = Infinity;
         steps.forEach((step) => {
             const r = step.getBoundingClientRect();
-            const anchor = narrow ? r.top + 60 : r.top + r.height / 2;
-            const dist = Math.abs(anchor - line);
+            const dist = Math.abs(r.top + r.height / 2 - line);
             if (dist < bestDist) { bestDist = dist; best = step; }
         });
         setActive(best.dataset.step);
     };
 
+    // Phone: the card that is snapped into view
+    const indexFromTrack = () => {
+        const width = steps[0].getBoundingClientRect().width || 1;
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        return Math.max(0, Math.min(steps.length - 1, Math.round(track.scrollLeft / (width + gap))));
+    };
+    const updateFromTrack = () => {
+        ticking = false;
+        if (phone.matches) setActive(steps[indexFromTrack()].dataset.step);
+    };
+    const goTo = (index) => {
+        const i = Math.max(0, Math.min(steps.length - 1, index));
+        track.scrollTo({ left: steps[i].offsetLeft - steps[0].offsetLeft, behavior: 'smooth' });
+    };
+
     window.addEventListener('scroll', () => {
-        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+        if (!ticking) { ticking = true; requestAnimationFrame(updateFromPage); }
     }, { passive: true });
-    window.addEventListener('resize', update);
-    update();
+    track.addEventListener('scroll', () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(updateFromTrack); }
+    }, { passive: true });
+
+    // Phone: tap a dot to jump to that step
+    dots.forEach((dot, i) => dot.addEventListener('click', () => { if (phone.matches) goTo(i); }));
+
+    // Phone: a sideways swipe on the screen above changes the step too (up and down still scrolls the page)
+    let startX = 0;
+    let startY = 0;
+    let tracking = false;
+    stage.addEventListener('touchstart', (e) => {
+        if (!phone.matches || e.touches.length !== 1) return;
+        tracking = true;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+    }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+        if (!tracking) return;
+        tracking = false;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+            goTo(indexFromTrack() + (dx < 0 ? 1 : -1));
+        }
+    }, { passive: true });
+
+    const refresh = () => (phone.matches ? updateFromTrack() : updateFromPage());
+    window.addEventListener('resize', refresh);
+    phone.addEventListener?.('change', () => { track.scrollLeft = 0; refresh(); });
+    refresh();
 }
 
 /* ---------- pricing: one period switch for all plans ---------- */
