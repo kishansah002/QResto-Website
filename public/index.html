@@ -3,409 +3,686 @@
 
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" type="image/png" href="Graphics/web/favicon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QResto | The Enterprise OS for QR Restaurants</title>
+    <title>QResto | QR Menu, Table Ordering, Kitchen and Waiter App for Restaurants</title>
     <meta name="description"
-        content="QResto is the world's leading QR-based restaurant management platform. Transform dine-in operations with digital menus, table ordering, analytics, and contactless payments.">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+        content="QResto runs your restaurant from one scan: QR digital menu, table ordering, kitchen screen, fast billing, sales reports and a built-in waiter app. Plans from ₹99 a month with a 1-month free trial.">
+    <meta name="qresto-api" content="https://api.qresto.in">
+    <link rel="canonical" href="https://qresto.in/">
+    <meta name="theme-color" content="#0c0a09">
+    <link rel="icon" type="image/png" href="Graphics/web/favicon.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="QResto">
+    <meta property="og:title" content="QResto | Scan. Order. Serve.">
+    <meta property="og:description"
+        content="QR menu, table ordering, kitchen screen, billing and a waiter app for restaurants. Plans from ₹99 a month.">
+    <meta property="og:url" content="https://qresto.in/">
+    <meta property="og:image" content="https://qresto.in/Graphics/web/hero.webp">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="footer.css">
-    <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "QResto",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://qresto.in/",
+        "description": "QR menu, table ordering, kitchen screen, billing and waiter app for restaurants.",
+        "offers": [
+            { "@type": "Offer", "name": "Base", "price": "99", "priceCurrency": "INR" },
+            { "@type": "Offer", "name": "Mid", "price": "249", "priceCurrency": "INR" },
+            { "@type": "Offer", "name": "Pro", "price": "499", "priceCurrency": "INR" }
+        ]
+    }
+    </script>
 </head>
 
 <body>
+    <!-- Icon set (inline so the page needs no icon font) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+            <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+            <symbol id="i-qr" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1" /><rect width="5" height="5" x="16" y="3" rx="1" /><rect width="5" height="5" x="3" y="16" rx="1" /><path d="M21 16h-3a2 2 0 0 0-2 2v3" /><path d="M21 21v.01" /><path d="M12 7v3a2 2 0 0 1-2 2H7" /><path d="M3 12h.01" /><path d="M12 3h.01" /><path d="M12 16v.01" /><path d="M16 12h1" /><path d="M21 12v.01" /><path d="M12 21v-1" /></symbol>
+            <symbol id="i-chef" viewBox="0 0 24 24"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z" /><path d="M6 17h12" /></symbol>
+            <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /><path d="M8 8h8" /><path d="M8 12h8" /><path d="M8 16h5" /></symbol>
+            <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></symbol>
+            <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
+            <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /><path d="M22 8c0-2.3-.8-4.3-2-6" /><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /><path d="M4 2C2.8 3.7 2 5.7 2 8" /></symbol>
+            <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /><path d="M12 18h.01" /></symbol>
+            <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol>
+            <symbol id="i-call" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol>
+            <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+            <symbol id="i-glass" viewBox="0 0 24 24"><path d="M5.116 4.104A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .994 1.105L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-2-1.79z" /><path d="M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0" /></symbol>
+            <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><path d="M12 17h.01" /></symbol>
+            <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M12 8v13" /><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" /><path d="M7.5 8a2.5 2.5 0 0 1 0-5C9.5 3 11 5 12 8c1-3 2.5-5 4.5-5a2.5 2.5 0 0 1 0 5" /></symbol>
+            <symbol id="i-sync" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" /><path d="M16 16h5v5" /></symbol>
+        </defs>
+    </svg>
+
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+
     <header class="site-header">
-        <nav id="nav-bar" class="container nav-wrap">
-            <a class="brand" href="#Hero-Area" aria-label="QResto Home">
-                <!-- <img src="Graphics/logo1.png" alt="QResto logo" id="logo"> -->
-                <img src="Graphics/web/logo.webp" width="96" height="96" alt="logo">
+        <nav class="container nav-wrap" aria-label="Main">
+            <a class="brand" href="#top" aria-label="QResto home">
+                <img src="Graphics/web/logo.webp" width="40" height="40" alt="">
                 <span>QResto</span>
             </a>
-
-            <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-
             <ul class="nav-links">
-                <li><a href="#Hero-Area">Home</a></li>
-                <li><a href="#stepsArea">Platform</a></li>
-                <li><a href="#benefit-Area">Benefits</a></li>
-                <li><a href="#products">Pricing</a></li>
-                <li><a href="#whyQResto-Area">Why QResto</a></li>
-                <li><button class="btn-ghost" onclick="window.open('https://app.qresto.in', '_blank', 'noopener')">
-                        Get Started
-                    </button></li>
+                <li><a href="#flow">How it works</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#waiters">Waiter app</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#faq">FAQ</a></li>
             </ul>
-            <div id="mobile-menu" class="mobile-menu" hidden>
-                <a href="#Hero-Area">Home</a>
-                <a href="#stepsArea">Platform</a>
-                <a href="#benefit-Area">Benefits</a>
-                <a href="#products">Pricing</a>
-                <a href="#whyQResto-Area">Why QResto</a>
-                <a class="btn-ghost" href="https://app.qresto.in" target="_blank" rel="noopener">Get Started</a>
+            <div class="nav-actions">
+                <a class="link-quiet" href="https://app.qresto.in/login" rel="noopener">Log in</a>
+                <a class="btn btn-sm" href="https://app.qresto.in/signup" rel="noopener">Start free</a>
+                <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+                    aria-controls="mobile-menu">
+                    <svg class="ico"><use href="#i-menu" /></svg>
+                </button>
             </div>
         </nav>
+        <div id="mobile-menu" class="mobile-menu" hidden>
+            <a href="#flow">How it works</a>
+            <a href="#features">Features</a>
+            <a href="#waiters">Waiter app</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Contact</a>
+            <a href="https://app.qresto.in/login" rel="noopener">Log in</a>
+            <a class="btn" href="https://app.qresto.in/signup" rel="noopener">Start 1-month free trial</a>
+        </div>
     </header>
 
-    <main>
-        <section id="Hero-Area" class="hero container reveal">
-            <div class="hero-content">
-                <!-- <p class="eyebrow">World's #1 QR Restaurant Platform</p> -->
-                <h1>Manage Every Table, Order and Report from One Intelligent System - QResto</h1>
-                <p class="hero-lead">QResto helps restaurants digitize dine-in operations with smart QR menus, direct
-                    table ordering, kitchen workflows, and real-time business insights.</p>
-                <div class="hero-cta">
-                    <a class="btn" href="#contact">Book Demo</a>
-                    <a class="btn-ghost" href="https://app.qresto.in" target="_blank" rel="noopener">Get Started</a>
-                </div>
-                <div class="hero-stats">
-                    <div><strong>3-in-1</strong><span>Menu, Orders & Kitchen</span></div>
-                    <div><strong>24/7</strong><span>Digital Menu Access</span></div>
-                    <div><strong>100%</strong><span>Contactless Menu Experience</span></div>
-                </div>
+    <main id="top">
+        <!-- ============ HERO ============ -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="aurora" aria-hidden="true">
+                <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
             </div>
+            <div class="grid-lines" aria-hidden="true"></div>
 
-            <div id="heroImage" class="hero-media">
-                <img src="Graphics/web/hero.webp" width="1200" height="800" alt="Customers using QResto at a modern restaurant">
-                <div class="floating-card">
-                    <p>Give Your Restaurant a Digital Upgrade</p>
-                    <h3>Your Restaurant’s 24/7 Digital Manager</h3>
-                    <span>powered by QResto Intelligence</span>
-                </div>
-            </div>
-        </section>
-
-        <section id="stepsArea" class="section container reveal">
-            <div class="section-head">
-                <p class="eyebrow">Platform Workflow</p>
-                <h2 id="stepsHeading">Go live in minutes, not days.</h2>
-                <p id="stepsPara">A streamlined platform built for restaurants looking to modernize menu, ordering, and
-                    daily operations.</p>
-            </div>
-            <div id="steps" class="grid-3">
-                <article class="stepBox card" id="scan">
-                    <img src="Graphics/web/step-login.webp" width="128" height="128" loading="lazy" decoding="async" alt="Onboarding icon">
-                    <h3>Login to QResto</h3>
-                    <p>Access your restaurant dashboard and set up your business in minutes.</p>
-                </article>
-                <article class="stepBox card" id="menu">
-                    <img src="Graphics/web/step-menu.webp" width="128" height="128" loading="lazy" decoding="async" alt="Digital menu icon">
-                    <h3>Create Your Digital Menu</h3>
-                    <p>Add categories, menu items, prices, and images to build your digital menu.
+            <div class="container hero-inner">
+                <div class="hero-copy">
+                    <p class="pill"><span class="pill-dot"></span>New: waiter app with Call waiter</p>
+                    <h1 id="hero-title" class="hero-title">
+                        <span class="line"><span class="word">Scan.</span></span>
+                        <span class="line"><span class="word">Order.</span></span>
+                        <span class="line"><span class="word grad">Serve.</span></span>
+                    </h1>
+                    <p class="hero-lead">One system for your whole restaurant: a QR menu guests open on their own
+                        phone, orders straight from the table, a live kitchen screen, quick billing and a waiter app.
                     </p>
-                </article>
-                <article class="stepBox card" id="place">
-                    <img src="Graphics/web/step-qr.webp" width="128" height="128" loading="lazy" decoding="async" alt="Order management icon">
-                    <h3>Generate QR & Go Live</h3>
-                    <p>Place your QR codes on tables so customers can scan, browse, and order instantly.</p>
-                </article>
+                    <div class="hero-cta">
+                        <a class="btn btn-lg magnetic" href="https://app.qresto.in/signup" rel="noopener">
+                            Start 1-month free trial
+                            <svg class="ico"><use href="#i-arrow" /></svg>
+                        </a>
+                        <a class="btn-ghost btn-lg" href="#flow">See how it works</a>
+                    </div>
+                    <ul class="hero-points">
+                        <li><svg class="ico"><use href="#i-check" /></svg>No app for guests</li>
+                        <li><svg class="ico"><use href="#i-check" /></svg>Works on any phone</li>
+                        <li><svg class="ico"><use href="#i-check" /></svg>Plans from ₹99/month</li>
+                    </ul>
+                </div>
+
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="tilt">
+                        <div class="ring"></div>
+
+                        <div class="phone">
+                            <div class="phone-notch"></div>
+                            <div class="phone-screen">
+                                <div class="ps-head">
+                                    <span class="ps-logo"></span>
+                                    <div>
+                                        <b>Your Café</b>
+                                        <small>Table 4 · Menu</small>
+                                    </div>
+                                </div>
+                                <div class="ps-tabs"><span class="on">Starters</span><span>Mains</span><span>Drinks</span></div>
+                                <div class="ps-item it1"><i class="thumb t1"></i><div><b>Paneer Tikka</b><small>₹220</small></div><em class="add">+</em></div>
+                                <div class="ps-item it2"><i class="thumb t2"></i><div><b>Masala Dosa</b><small>₹140</small></div><em class="add">+</em></div>
+                                <div class="ps-item it3"><i class="thumb t3"></i><div><b>Cold Coffee</b><small>₹120</small></div><em class="add">+</em></div>
+                                <div class="ps-item it4"><i class="thumb t4"></i><div><b>Veg Biryani</b><small>₹180</small></div><em class="add">+</em></div>
+                                <div class="ps-cart"><span>2 items · ₹340</span><b>Place order</b></div>
+                            </div>
+                        </div>
+
+                        <div class="float f-qr">
+                            <svg class="qr-art" viewBox="0 0 21 21"><path d="M0 0h7v7H0zM2 2v3h3V2zM14 0h7v7h-7zm2 2v3h3V2zM0 14h7v7H0zm2 2v3h3v-3zM9 0h2v2H9zm0 3h2v3H9zM8 8h3v2H8zm4 0h2v3h-2zm3 1h2v2h-2zm3 0h3v2h-3zM9 12h2v2H9zm3 2h3v2h-3zm4-2h2v3h-2zm3 2h2v3h-2zm-7 4h2v3h-2zm3 0h2v2h-2zm3 1h3v2h-3zM0 9h2v2H0zm3 0h3v2H3z" /></svg>
+                            <span class="scanline"></span>
+                        </div>
+
+                        <div class="float f-order">
+                            <span class="live-dot"></span>
+                            <div><b>New order · Table 4</b><small>Paneer Tikka, Cold Coffee</small></div>
+                        </div>
+
+                        <div class="float f-kitchen">
+                            <div class="fk-head"><svg class="ico"><use href="#i-chef" /></svg><b>Kitchen</b><span class="fk-tag">KOT</span></div>
+                            <div class="fk-row"><span>1 × Paneer Tikka</span></div>
+                            <div class="fk-row"><span>1 × Cold Coffee</span></div>
+                            <div class="fk-bar"><i></i></div>
+                            <span class="fk-ready"><svg class="ico"><use href="#i-check" /></svg>Ready</span>
+                        </div>
+
+                        <div class="float f-call">
+                            <span class="bell"><svg class="ico"><use href="#i-bell" /></svg></span>
+                            <div><b>Table 7 wants water</b><small>Call waiter</small></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scroll-hint" aria-hidden="true"><span></span></div>
+        </section>
+
+        <!-- ============ MARQUEE ============ -->
+        <div class="marquee" aria-label="What QResto does">
+            <div class="marquee-track">
+                <span>QR digital menu</span><span>Table ordering</span><span>Kitchen screen</span><span>Fast billing</span><span>KOT printing</span><span>Waiter app</span><span>Call waiter</span><span>Sales reports</span><span>Order protection</span><span>Instant menu updates</span>
+                <span aria-hidden="true">QR digital menu</span><span aria-hidden="true">Table ordering</span><span aria-hidden="true">Kitchen screen</span><span aria-hidden="true">Fast billing</span><span aria-hidden="true">KOT printing</span><span aria-hidden="true">Waiter app</span><span aria-hidden="true">Call waiter</span><span aria-hidden="true">Sales reports</span><span aria-hidden="true">Order protection</span><span aria-hidden="true">Instant menu updates</span>
+            </div>
+        </div>
+
+        <!-- ============ ORDER FLOW (scroll story) ============ -->
+        <section id="flow" class="section flow" aria-labelledby="flow-title">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <p class="eyebrow">How it works</p>
+                    <h2 id="flow-title">From table to kitchen in <span class="grad">seconds</span>.</h2>
+                    <p>Follow one order through QResto. Scroll to watch it move.</p>
+                </div>
+
+                <div class="flow-grid">
+                    <div class="flow-steps">
+                        <article class="flow-step is-active" data-step="1">
+                            <span class="step-no">01</span>
+                            <h3>Guest scans the table QR</h3>
+                            <p>The menu opens in the phone's browser with photos, categories and prices. No app to
+                                download and no sign-up.</p>
+                        </article>
+                        <article class="flow-step" data-step="2">
+                            <span class="step-no">02</span>
+                            <h3>They order from their own phone</h3>
+                            <p>Guests add dishes and place the order themselves. Every table has its own QR, so you
+                                always know where the order came from.</p>
+                        </article>
+                        <article class="flow-step" data-step="3">
+                            <span class="step-no">03</span>
+                            <h3>You accept, the kitchen cooks</h3>
+                            <p>The order shows up on your dashboard first. Accept it and it lands on the kitchen
+                                screen at once. Orders from outside your location get a warning label.</p>
+                        </article>
+                        <article class="flow-step" data-step="4">
+                            <span class="step-no">04</span>
+                            <h3>Ready, served, billed</h3>
+                            <p>The kitchen taps Ready, your waiter gets an alert and serves the table. When guests
+                                are done, the bill takes a tap.</p>
+                        </article>
+                    </div>
+
+                    <div class="flow-stage-wrap" aria-hidden="true">
+                        <div class="flow-stage" data-active="1">
+                            <div class="stage-glow"></div>
+
+                            <div class="scene s1">
+                                <div class="table-card">
+                                    <div class="tc-qr">
+                                        <svg viewBox="0 0 21 21"><path d="M0 0h7v7H0zM2 2v3h3V2zM14 0h7v7h-7zm2 2v3h3V2zM0 14h7v7H0zm2 2v3h3v-3zM9 0h2v2H9zm0 3h2v3H9zM8 8h3v2H8zm4 0h2v3h-2zm3 1h2v2h-2zm3 0h3v2h-3zM9 12h2v2H9zm3 2h3v2h-3zm4-2h2v3h-2zm3 2h2v3h-2zm-7 4h2v3h-2zm3 0h2v2h-2zm3 1h3v2h-3zM0 9h2v2H0zm3 0h3v2H3z" /></svg>
+                                        <span class="scanline"></span>
+                                    </div>
+                                    <b>Table 4</b><small>Scan to see the menu</small>
+                                </div>
+                                <div class="mini-phone s1-phone">
+                                    <span class="mp-bar"></span><span class="mp-bar short"></span>
+                                    <span class="mp-row"></span><span class="mp-row"></span><span class="mp-row"></span>
+                                </div>
+                            </div>
+
+                            <div class="scene s2">
+                                <div class="mini-phone big">
+                                    <div class="mp-title">Your order · Table 4</div>
+                                    <div class="mp-line l1"><span>Paneer Tikka</span><b>₹220</b></div>
+                                    <div class="mp-line l2"><span>Cold Coffee</span><b>₹120</b></div>
+                                    <div class="mp-line l3"><span>Masala Dosa</span><b>₹140</b></div>
+                                    <div class="mp-total"><span>Total</span><b>₹480</b></div>
+                                    <div class="mp-btn">Place order</div>
+                                    <span class="tap"></span>
+                                </div>
+                            </div>
+
+                            <div class="scene s3">
+                                <div class="dash">
+                                    <div class="dash-head"><b>Dashboard</b><span class="live-dot"></span></div>
+                                    <div class="dash-order">
+                                        <div><b>Table 4</b><small>3 items · ₹480</small></div>
+                                        <span class="dash-accept">Accept</span>
+                                    </div>
+                                    <div class="dash-order warn">
+                                        <div><b>Table 9</b><small>Location not verified</small></div>
+                                        <span class="dash-flag">Check</span>
+                                    </div>
+                                </div>
+                                <div class="kds">
+                                    <div class="kds-head"><svg class="ico"><use href="#i-chef" /></svg>Kitchen screen</div>
+                                    <div class="kds-ticket"><b>Table 4</b><span>Paneer Tikka</span><span>Cold Coffee</span><span>Masala Dosa</span></div>
+                                </div>
+                            </div>
+
+                            <div class="scene s4">
+                                <div class="ready-badge"><svg class="ico"><use href="#i-check" /></svg>Ready for Table 4</div>
+                                <div class="waiter-alert"><svg class="ico"><use href="#i-bell" /></svg>Waiter alerted · Served</div>
+                                <div class="bill">
+                                    <div class="bill-paper">
+                                        <b>Bill · Table 4</b>
+                                        <span><i>Paneer Tikka</i><i>₹220</i></span>
+                                        <span><i>Cold Coffee</i><i>₹120</i></span>
+                                        <span><i>Masala Dosa</i><i>₹140</i></span>
+                                        <span class="bt"><i>Total</i><i>₹480</i></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flow-dots"><i data-dot="1" class="on"></i><i data-dot="2"></i><i data-dot="3"></i><i data-dot="4"></i></div>
+                        <p class="flow-swipe-hint"><svg class="ico"><use href="#i-arrow" /></svg>Swipe the cards to see each step</p>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section id="benefit-Area" class="section container reveal">
-            <div class="section-head">
-                <p class="eyebrow">Business Outcomes</p>
-                <h2 id="benefitHeading">Built for measurable, board-level impact.</h2>
-                <p id="benefitSubHeading">Every QResto module is engineered to increase revenue, reduce operational
-                    friction, and improve guest satisfaction.</p>
-            </div>
+        <!-- ============ FEATURES BENTO ============ -->
+        <section id="features" class="section" aria-labelledby="features-title">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <p class="eyebrow">Features</p>
+                    <h2 id="features-title">Everything your floor needs. <span class="grad">Nothing extra.</span></h2>
+                    <p>Pick the plan that fits today and move up when you grow. Each card shows the plan it starts in.
+                    </p>
+                </div>
 
-            <div class="benefit-grid">
-                <div id="leftColumn" class="benefit-col">
-                    <article class="benefits card">
-                        <img src="Graphics/web/speed.webp" width="128" height="128" loading="lazy" decoding="async" alt="Efficiency icon">
-                        <div class="benefitNameDes">
-                            <h3 class="benefitName">Operational Speed</h3>
-                            <p class="benefitDes">Guests browse, order, and reorder without waiting for manual service
-                                intervention.</p>
+                <div class="bento">
+                    <article class="tile t-menu wide spot" data-reveal>
+                        <div class="tile-copy">
+                            <span class="plan-tag">All plans</span>
+                            <h3><svg class="ico"><use href="#i-qr" /></svg>QR digital menu</h3>
+                            <p>Categories, photos and prices on every phone. Change a price or hide a dish and every
+                                table sees it straight away. No reprinting.</p>
+                        </div>
+                        <div class="art art-menu" aria-hidden="true">
+                            <div class="am-card"><i></i><span></span><b>₹220</b></div>
+                            <div class="am-card"><i></i><span></span><b class="price-flip"><s>₹180</s>₹160</b></div>
+                            <div class="am-card"><i></i><span></span><b>₹120</b></div>
+                            <span class="am-sync"><svg class="ico"><use href="#i-sync" /></svg>Updated live</span>
                         </div>
                     </article>
-                    <article class="benefits card">
-                        <img src="Graphics/web/cost.webp" width="128" height="128" loading="lazy" decoding="async" alt="Cost control icon">
-                        <div class="benefitNameDes">
-                            <h3 class="benefitName">Cost Efficiency</h3>
-                            <p class="benefitDes">Reduce menu printing, minimize errors, and deploy labor to
-                                higher-value guest experiences.</p>
+
+                    <article class="tile t-table spot" data-reveal>
+                        <span class="plan-tag pro">Pro</span>
+                        <h3><svg class="ico"><use href="#i-phone" /></svg>Table ordering</h3>
+                        <p>Table-wise QR codes. Guests order from their seat and the order reaches you instantly.</p>
+                        <div class="art art-table" aria-hidden="true">
+                            <span class="tbl">T1</span><span class="tbl busy">T2</span><span class="tbl">T3</span>
+                            <span class="tbl busy pulse">T4</span><span class="tbl">T5</span><span class="tbl busy">T6</span>
                         </div>
                     </article>
-                    <article class="benefits card">
-                        <img src="Graphics/web/accuracy.webp" width="128" height="128" loading="lazy" decoding="async" alt="Accuracy icon">
-                        <div class="benefitNameDes">
-                            <h3 class="benefitName">Order Accuracy</h3>
-                            <p class="benefitDes">Direct customer input and kitchen sync remove communication gaps at
-                                every touchpoint.</p>
+
+                    <article class="tile t-kitchen spot" data-reveal>
+                        <span class="plan-tag pro">Pro</span>
+                        <h3><svg class="ico"><use href="#i-chef" /></svg>Kitchen screen</h3>
+                        <p>A live screen for your cooks with its own login. New orders pop in, Ready is one tap.</p>
+                        <div class="art art-kds" aria-hidden="true">
+                            <span class="kt k1">T4 · 3 items</span>
+                            <span class="kt k2">T2 · 1 item</span>
+                            <span class="kt k3">T6 · 2 items</span>
+                        </div>
+                    </article>
+
+                    <article class="tile t-bill spot" data-reveal>
+                        <span class="plan-tag">All plans</span>
+                        <h3><svg class="ico"><use href="#i-receipt" /></svg>Fast billing</h3>
+                        <p>Make a bill in seconds. Every bill is saved, so your records are always there.</p>
+                        <div class="art art-bill" aria-hidden="true">
+                            <div class="ab-printer"></div>
+                            <div class="ab-paper"><i></i><i></i><i></i><i class="w"></i></div>
+                        </div>
+                    </article>
+
+                    <article class="tile t-protect spot" data-reveal>
+                        <span class="plan-tag pro">Pro</span>
+                        <h3><svg class="ico"><use href="#i-shield" /></svg>Order protection</h3>
+                        <p>Set your restaurant's location. Far-away orders are marked "Location not verified", and a
+                            declined fake order can block that phone for a few hours.</p>
+                        <div class="art art-radar" aria-hidden="true">
+                            <span class="radar"><i class="sweep"></i><b class="me"></b><b class="far"></b></span>
+                        </div>
+                    </article>
+
+                    <article class="tile t-stats wide spot" data-reveal>
+                        <div class="tile-copy">
+                            <span class="plan-tag mid">Mid and Pro</span>
+                            <h3><svg class="ico"><use href="#i-chart" /></svg>Sales reports</h3>
+                            <p>Revenue, best-selling dishes and daily or monthly reports. See what sells and when,
+                                without a spreadsheet.</p>
+                        </div>
+                        <div class="art art-chart" aria-hidden="true">
+                            <span style="--h:38%"></span><span style="--h:55%"></span><span style="--h:42%"></span><span style="--h:70%"></span><span style="--h:60%"></span><span style="--h:88%"></span><span style="--h:76%"></span>
                         </div>
                     </article>
                 </div>
+            </div>
+        </section>
 
-                <div id="rightColumn" class="benefit-col">
-                    <article class="benefits card">
-                        <img src="Graphics/web/sales.webp" width="128" height="128" loading="lazy" decoding="async" alt="Sales growth icon">
-                        <div class="benefitNameDes">
-                            <h3 class="benefitName">Revenue Growth</h3>
-                            <p class="benefitDes">Smart upsell recommendations and combo logic increase average order
-                                value automatically.</p>
+        <!-- ============ WAITER SYSTEM ============ -->
+        <section id="waiters" class="section waiters" aria-labelledby="waiters-title">
+            <div class="container waiters-grid">
+                <div class="waiters-copy" data-reveal>
+                    <p class="eyebrow">New · Waiter app</p>
+                    <h2 id="waiters-title">Your waiters, <span class="grad">on their own phones</span>.</h2>
+                    <p class="lead">Give each waiter a login. They take orders, hear when food is ready and answer
+                        tables that call. No extra device to buy.</p>
+
+                    <div class="tier-cards">
+                        <div class="tier">
+                            <div class="tier-head"><span class="plan-tag mid">Mid</span><b>Up to 3 waiters</b></div>
+                            <ul class="ticks">
+                                <li><svg class="ico"><use href="#i-check" /></svg>Take orders by label, like "Table 4" or
+                                    "Parcel"</li>
+                                <li><svg class="ico"><use href="#i-check" /></svg>One running bill per label</li>
+                                <li><svg class="ico"><use href="#i-check" /></svg>A separate KOT prints for every round
+                                </li>
+                            </ul>
                         </div>
-                    </article>
-                    <article class="benefits card">
-                        <img src="Graphics/web/insights.webp" width="128" height="128" loading="lazy" decoding="async" alt="Insights icon">
-                        <div class="benefitNameDes">
-                            <h3 class="benefitName">Executive Insights</h3>
-                            <p class="benefitDes">Track peak hours, bestsellers, and guest behavior with real-time
-                                analytics dashboards.</p>
+                        <div class="tier hot">
+                            <div class="tier-head"><span class="plan-tag pro">Pro</span><b>Up to 8 waiters</b></div>
+                            <ul class="ticks">
+                                <li><svg class="ico"><use href="#i-check" /></svg>Take orders right at the table</li>
+                                <li><svg class="ico"><use href="#i-check" /></svg>Kitchen Ready alert, then mark Served
+                                </li>
+                                <li><svg class="ico"><use href="#i-check" /></svg>Guests tap Call waiter: Water, Bill or
+                                    Help</li>
+                                <li><svg class="ico"><use href="#i-check" /></svg>Built-in limits stop repeat taps</li>
+                            </ul>
                         </div>
-                    </article>
-                    <article class="benefits card">
-                        <img src="Graphics/web/contactless.webp" width="128" height="128" loading="lazy" decoding="async" alt="Contactless icon">
-                        <div class="benefitNameDes">
-                            <h3 class="benefitName">Contactless Excellence</h3>
-                            <p class="benefitDes">Deliver a modern, hygienic, and premium dining journey from scan to
-                                payment.</p>
-                        </div>
-                    </article>
+                    </div>
+                </div>
+
+                <div class="waiters-visual" aria-hidden="true">
+                    <div class="w-phone">
+                        <div class="w-top"><b>Waiter</b><small>Calls</small></div>
+                        <div class="call c1"><span class="ci"><svg class="ico"><use href="#i-glass" /></svg></span><div><b>Table 7</b><small>wants water</small></div><em>Coming</em></div>
+                        <div class="call c2"><span class="ci"><svg class="ico"><use href="#i-receipt" /></svg></span><div><b>Table 2</b><small>wants the bill</small></div><em>Coming</em></div>
+                        <div class="call c3"><span class="ci"><svg class="ico"><use href="#i-help" /></svg></span><div><b>Table 5</b><small>needs help</small></div><em>Coming</em></div>
+                        <div class="call ready"><span class="ci"><svg class="ico"><use href="#i-chef" /></svg></span><div><b>Ready</b><small>Table 4 · pick up</small></div><em>Served</em></div>
+                    </div>
+                    <div class="guest-btn">
+                        <span class="ripple r1"></span><span class="ripple r2"></span><span class="ripple r3"></span>
+                        <span class="gb"><svg class="ico"><use href="#i-bell" /></svg>Call waiter</span>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="section container reveal">
-            <div class="section-head">
-                <p class="eyebrow">Enterprise Pricing</p>
-                <h2 id="productHeading">Choose the scale that matches your growth.</h2>
-                <p class="pricing-offer">🎉 1 Month Free on all plans</p>
-            </div>
-            <div id="products" class="grid-3 pricing-grid">
-                <article class="product card product-one">
-                    <h3>Base</h3>
-                    <div class="plan-pricing" aria-label="Base plan pricing" data-1="99" data-3="249" data-6="449"
-                        data-12="849">
-                        <strong class="price-amount">₹99</strong>
-                        <small class="price-period">per month</small>
-                    </div>
-                    <div class="pricing-selector" role="tablist" aria-label="Base billing duration">
-                        <button class="month-chip active" type="button" data-month="1" role="tab"
-                            aria-selected="true">1M</button>
-                        <button class="month-chip" type="button" data-month="3" role="tab"
-                            aria-selected="false">3M</button>
-                        <button class="month-chip" type="button" data-month="6" role="tab"
-                            aria-selected="false">6M</button>
-                        <button class="month-chip" type="button" data-month="12" role="tab"
-                            aria-selected="false">12M</button>
-                    </div>
-                    <p class="plan-intro">Ideal for restaurants and cafes looking to digitize their menu and simplify
-                        daily operations. Customers can easily scan a QR code to view the menu on their smartphones,
-                        while the restaurant can manage menu items and handle basic billing more efficiently.</p>
-                    <ul>
-                        <li>Dynamic Digital Menu</li>
-                        <li>Fast Billing</li>
-                        <li>QR Code Generation</li>
-                        <li>Responsive Design</li>
-                        <li>Admin Control Panel</li>
-                        <li>Real-Time Menu Updates</li>
-                        <li>Menu Categorization</li>
-                        <li>No App Installation</li>
-                    </ul>
-                    <p class="status live">Live</p>
-                    <a class="btn" href="https://app.qresto.in" target="_blank" rel="noopener">Start Free Trial</a>
-                </article>
+        <!-- ============ PRICING ============ -->
+        <section id="pricing" class="section pricing" aria-labelledby="pricing-title">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <p class="eyebrow">Pricing</p>
+                    <h2 id="pricing-title">Simple plans. <span class="grad">Start free for a month.</span></h2>
+                    <p>Prices in rupees. Pay for longer and the monthly cost drops.</p>
+                </div>
 
-                <article class="product card product-two">
-                    <h3>Mid</h3>
-                    <div class="plan-pricing" aria-label="Mid plan pricing" data-1="249" data-3="729" data-6="1449"
-                        data-12="2849">
-                        <strong class="price-amount">₹249</strong>
-                        <small class="price-period">per month</small>
-                    </div>
-                    <div class="pricing-selector" role="tablist" aria-label="Mid billing duration">
-                        <button class="month-chip active" type="button" data-month="1" role="tab"
-                            aria-selected="true">1M</button>
-                        <button class="month-chip" type="button" data-month="3" role="tab"
-                            aria-selected="false">3M</button>
-                        <button class="month-chip" type="button" data-month="6" role="tab"
-                            aria-selected="false">6M</button>
-                        <button class="month-chip" type="button" data-month="12" role="tab"
-                            aria-selected="false">12M</button>
-                    </div>
-                    <p class="plan-intro">Ideal for restaurants and cafes looking to go beyond basic digital menus and
-                        gain better control over their business. Along with QR-based menu management and billing, this
-                        plan provides sales analysis and useful insights to help improve daily operations and
-                        decision-making.</p>
-                    <ul>
-                        <li>Everything in Base</li>
-                        <li>Sales Dashboard</li>
-                        <li>Revenue Tracking</li>
-                        <li>Order Reports</li>
-                        <li>Business Insights</li>
-                        <li>Best-Selling Item Analysis</li>
-                        <li>Category Performance Reports</li>
-                        <li>Billing Records</li>
-                        <li>Better Restaurant Control</li>
-                        <li>Priority Support</li>
-                    </ul>
-                    <p class="status live">Live</p>
-                    <a class="btn" href="https://app.qresto.in" target="_blank" rel="noopener">Start Free Trial</a>
-                </article>
+                <div class="duration" role="tablist" aria-label="Billing period" data-reveal>
+                    <span class="dur-pill" aria-hidden="true"></span>
+                    <button type="button" role="tab" class="dur on" aria-selected="true" data-months="1">1 month</button>
+                    <button type="button" role="tab" class="dur" aria-selected="false" data-months="3">3 months</button>
+                    <button type="button" role="tab" class="dur" aria-selected="false" data-months="6">6 months</button>
+                    <button type="button" role="tab" class="dur" aria-selected="false" data-months="12">12 months</button>
+                </div>
 
-                <article class="product card product-three featured">
-                    <p class="badge">Most Popular</p>
-                    <h3>Pro</h3>
-                    <div class="plan-pricing" aria-label="Pro plan pricing" data-1="499" data-3="1449" data-6="2849"
-                        data-12="5666">
-                        <strong class="price-amount">₹499</strong>
-                        <small class="price-period">per month</small>
-                    </div>
-                    <div class="pricing-selector" role="tablist" aria-label="Pro billing duration">
-                        <button class="month-chip active" type="button" data-month="1" role="tab"
-                            aria-selected="true">1M</button>
-                        <button class="month-chip" type="button" data-month="3" role="tab"
-                            aria-selected="false">3M</button>
-                        <button class="month-chip" type="button" data-month="6" role="tab"
-                            aria-selected="false">6M</button>
-                        <button class="month-chip" type="button" data-month="12" role="tab"
-                            aria-selected="false">12M</button>
-                    </div>
-                    <p class="plan-intro">Ideal for restaurants that want to simplify dine-in ordering and improve
-                        service speed. Customers can scan their table QR code and place orders directly, while the
-                        kitchen receives orders instantly through a dedicated dashboard for smoother operations.</p>
-                    <ul>
-                        <li>Everything in Mid</li>
-                        <li>Table-wise QR Codes</li>
-                        <li>Customer Order from Table</li>
-                        <li>No Waiter Needed for Taking Order</li>
-                        <li>Orders Sent Directly to Kitchen</li>
-                        <li>Kitchen Dashboard Access</li>
-                        <li>Live Incoming Order View</li>
-                        <li>Faster Table Service</li>
-                        <li>Better Dine-in Order Management</li>
-                        <li>Smooth Restaurant Workflow</li>
-                    </ul>
-                    <p class="status live">Live</p>
-                    <a class="btn" href="https://app.qresto.in" target="_blank" rel="noopener">Start Free Trial</a>
-                </article>
+                <div class="plans">
+                    <article class="plan spot" data-reveal data-prices='{"1":99,"3":249,"6":449,"12":849}'>
+                        <h3>Base</h3>
+                        <p class="plan-sub">Get your menu online quickly</p>
+                        <div class="price"><span class="rs">₹</span><span class="amt">99</span><span class="per">/ month</span></div>
+                        <p class="price-note">&nbsp;</p>
+                        <a class="btn-ghost block" href="https://app.qresto.in/signup" rel="noopener">Start free trial</a>
+                        <ul class="ticks">
+                            <li><svg class="ico"><use href="#i-check" /></svg>QR code digital menu</li>
+                            <li><svg class="ico"><use href="#i-check" /></svg>Mobile-friendly menu display</li>
+                            <li><svg class="ico"><use href="#i-check" /></svg>Category-wise menu</li>
+                            <li><svg class="ico"><use href="#i-check" /></svg>Basic billing</li>
+                            <li><svg class="ico"><use href="#i-check" /></svg>Instant menu updates</li>
+                            <li><svg class="ico"><use href="#i-check" /></svg>Unlimited menu items</li>
+                        </ul>
+                    </article>
+
+                    <article class="plan spot" data-reveal data-prices='{"1":249,"3":729,"6":1449,"12":2849}'>
+                        <h3>Mid</h3>
+                        <p class="plan-sub">For growing restaurants that want insights</p>
+                        <div class="price"><span class="rs">₹</span><span class="amt">249</span><span class="per">/ month</span></div>
+                        <p class="price-note">&nbsp;</p>
+                        <a class="btn-ghost block" href="https://app.qresto.in/signup" rel="noopener">Start free trial</a>
+                        <ul class="ticks">
+                            <li><svg class="ico"><use href="#i-check" /></svg>Everything in Base</li>
+                            <li><svg class="ico"><use href="#i-check" /></svg>Sales analytics dashboard</li>
+                            <li><svg class="ico"><use href="#i-check" /></svg>Item-wise performance</li>
+                            <li><svg class="ico"><use href="#i-check" /></svg>Daily and monthly reports</li>
+                            <li><svg class="ico"><use href="#i-check" /></svg>Customer ordering trends</li>
+                            <li class="new"><svg class="ico"><use href="#i-check" /></svg>Up to 3 waiter logins with KOT
+                                printing</li>
+                        </ul>
+                    </article>
+
+                    <article class="plan featured spot" data-reveal data-prices='{"1":499,"3":1449,"6":2849,"12":5666}'>
+                        <span class="badge">Full kit</span>
+                        <h3>Pro</h3>
+                        <p class="plan-sub">Table ordering and kitchen for busy floors</p>
+                        <div class="price"><span class="rs">₹</span><span class="amt">499</span><span class="per">/ month</span></div>
+                        <p class="price-note">&nbsp;</p>
+                        <a class="btn block" href="https://app.qresto.in/signup" rel="noopener">Start free trial</a>
+                        <ul class="ticks">
+                            <li><svg class="ico"><use href="#i-check" /></svg>Everything in Mid</li>
+                            <li><svg class="ico"><use href="#i-check" /></svg>Table-wise ordering system</li>
+                            <li class="new"><svg class="ico"><use href="#i-check" /></svg>Up to 8 waiter logins</li>
+                            <li class="new"><svg class="ico"><use href="#i-check" /></svg>Guests can call a waiter from
+                                the table</li>
+                            <li><svg class="ico"><use href="#i-check" /></svg>Kitchen screen and live orders</li>
+                            <li><svg class="ico"><use href="#i-check" /></svg>Online payment integration</li>
+                            <li><svg class="ico"><use href="#i-check" /></svg>Table management</li>
+                            <li><svg class="ico"><use href="#i-check" /></svg>Priority support</li>
+                        </ul>
+                    </article>
+                </div>
+                <p class="fine" data-reveal>The free trial is 1 month, once per phone number and email. Prices are per
+                    restaurant.</p>
             </div>
         </section>
 
-        <section id="whyQResto-Area" class="section container reveal">
-            <div class="section-head">
-                <p class="eyebrow">Why Choose Us</p>
-                <h2 id="whyQRestoHeading">A platform built for reliability, scale, and trust.</h2>
-            </div>
-            <div class="grid-4">
-                <article class="Answers-contents card">
-                    <i class="fa-solid fa-people-group"></i>
-                    <h3>Enterprise Expertise</h3>
-                    <p>Our hospitality specialists support every deployment from pilot launch to global standardization.
-                    </p>
-                </article>
-                <article class="Answers-contents card">
-                    <i class="fa-regular fa-handshake"></i>
-                    <h3>Proven at Scale</h3>
-                    <p>Hundreds of diners use QResto every month across premium restaurants, chains, and food courts.
-                    </p>
-                </article>
-                <article class="Answers-contents card">
-                    <i class="fa-solid fa-indian-rupee-sign"></i>
-                    <h3>High ROI Model</h3>
-                    <p>Drive faster service and better margins with one affordable, centralized operations platform.</p>
-                </article>
-                <article class="Answers-contents card">
-                    <i class="fa-solid fa-heart"></i>
-                    <h3>Customer-First DNA</h3>
-                    <p>From intuitive interfaces to responsive support, QResto is designed around guest and staff
-                        success.</p>
-                </article>
+        <!-- ============ PARTNER ============ -->
+        <section class="section partner" aria-labelledby="partner-title">
+            <div class="container">
+                <div class="partner-card spot" data-reveal>
+                    <div class="partner-icon" aria-hidden="true"><svg class="ico"><use href="#i-gift" /></svg></div>
+                    <div class="partner-copy">
+                        <p class="eyebrow">Partner program</p>
+                        <h2 id="partner-title">Know restaurant owners? Earn with QResto.</h2>
+                        <p>Bring a restaurant to QResto with your partner link. When it pays for its first plan, you
+                            earn. Payouts are made at the end of the month.</p>
+                    </div>
+                    <a class="btn" href="https://app.qresto.in/partner/join" rel="noopener">Become a partner
+                        <svg class="ico"><use href="#i-arrow" /></svg></a>
+                </div>
             </div>
         </section>
 
-        <section id="contact" class="section container contact-section reveal">
-            <div id="NameDes" class="contact-intro">
-                <p class="eyebrow">Get in Touch</p>
-                <h2>Book a strategic demo with our product experts.</h2>
-                <p>Tell us about your restaurant operations, and we'll design a deployment roadmap for your team.</p>
-                <h3><a href="tel:+917000752987" style="color:inherit;text-decoration:none"><i class="fa-solid fa-phone"></i> +91 7000-752-987</a></h3>
-                <h3><a href="mailto:QResto00@gmail.com" style="color:inherit;text-decoration:none"><i class="fa-solid fa-envelope"></i> QResto00@gmail.com</a></h3>
+        <!-- ============ FAQ ============ -->
+        <section id="faq" class="section faq" aria-labelledby="faq-title">
+            <div class="container faq-grid">
+                <div class="section-head left" data-reveal>
+                    <p class="eyebrow">FAQ</p>
+                    <h2 id="faq-title">Questions owners ask us.</h2>
+                    <p>Something else on your mind? Write to <a href="mailto:support@qresto.in">support@qresto.in</a>.
+                    </p>
+                </div>
+                <div class="faq-list" data-reveal>
+                    <details>
+                        <summary>Do my guests need to install an app?</summary>
+                        <p>No. They scan the QR on the table and the menu opens in their phone's browser.</p>
+                    </details>
+                    <details>
+                        <summary>Can I change prices or dishes later?</summary>
+                        <p>Yes, any time. Changes show on every table's menu straight away, so there is nothing to
+                            reprint.</p>
+                    </details>
+                    <details>
+                        <summary>What do I need to start?</summary>
+                        <p>A phone or laptop for you, and printed QR codes for your tables. Sign up, add your menu,
+                            download your QR codes and you are live.</p>
+                    </details>
+                    <details>
+                        <summary>How does the waiter app work?</summary>
+                        <p>On Mid and Pro you create waiter logins from your dashboard. Waiters open QResto on their own
+                            phones and sign in. Mid allows up to 3 waiters, Pro up to 8.</p>
+                    </details>
+                    <details>
+                        <summary>Can someone order from outside my restaurant?</summary>
+                        <p>Every QR order comes to your dashboard first. On Pro, orders placed far from your location are
+                            marked "Location not verified", and you can decline an order and block that phone for a few
+                            hours.</p>
+                    </details>
+                    <details>
+                        <summary>How does the free trial work?</summary>
+                        <p>New restaurants get 1 month free. A phone number or email can use the trial once. After that,
+                            pick the plan and period that suit you.</p>
+                    </details>
+                </div>
             </div>
-            <div id="contactNowBox" class="card">
-                <form id="contactForm">
-                    <label for="cafe-name">Business Name</label>
-                    <input type="text" id="cafe-name" name="cafe_name" maxlength="100" autocomplete="organization" required>
+        </section>
 
-                    <label for="email">Work Email</label>
-                    <input type="email" id="email" name="email" maxlength="100" autocomplete="email" required>
+        <!-- ============ CONTACT ============ -->
+        <section id="contact" class="section contact" aria-labelledby="contact-title">
+            <div class="container contact-grid">
+                <div class="contact-intro" data-reveal>
+                    <p class="eyebrow">Talk to us</p>
+                    <h2 id="contact-title">Want a demo for your restaurant?</h2>
+                    <p>Tell us a little about your place and we will call you back to set it up with you.</p>
+                    <a class="contact-line" href="tel:+917000752987"><svg class="ico"><use href="#i-call" /></svg>+91 70007 52987</a>
+                    <a class="contact-line" href="mailto:support@qresto.in"><svg class="ico"><use href="#i-mail" /></svg>support@qresto.in</a>
+                </div>
 
-                    <label for="phone">Phone Number</label>
-                    <input type="tel" id="phone" name="phone" maxlength="16" autocomplete="tel" inputmode="tel" required>
+                <div class="form-card" data-reveal>
+                    <form id="contactForm" novalidate>
+                        <!-- Hidden from people; bots fill it in and their message is dropped -->
+                        <div class="hp-field" aria-hidden="true">
+                            <label for="website">Leave this empty</label>
+                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+                        <div class="field">
+                            <input type="text" id="cafe-name" name="cafe_name" maxlength="100"
+                                autocomplete="organization" placeholder=" " required>
+                            <label for="cafe-name">Restaurant name</label>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <input type="email" id="email" name="email" maxlength="100" autocomplete="email"
+                                    placeholder=" " required>
+                                <label for="email">Email</label>
+                            </div>
+                            <div class="field">
+                                <input type="tel" id="phone" name="phone" maxlength="16" autocomplete="tel"
+                                    inputmode="tel" placeholder=" " required>
+                                <label for="phone">Phone number</label>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <input type="text" id="city" name="city" maxlength="60" autocomplete="address-level2"
+                                placeholder=" " required>
+                            <label for="city">City</label>
+                        </div>
+                        <div class="field">
+                            <textarea id="message" name="message" rows="4" maxlength="1000" placeholder=" "
+                                required></textarea>
+                            <label for="message">How can we help?</label>
+                        </div>
+                        <button type="submit" class="btn block submit-btn">Send message
+                            <svg class="ico"><use href="#i-arrow" /></svg></button>
+                    </form>
+                    <div id="formMessage" role="status" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
 
-                    <label for="city">City</label>
-                    <input type="text" id="city" name="city" maxlength="60" autocomplete="address-level2" required>
-
-                    <label for="message">How can we help?</label>
-                    <textarea id="message" name="message" rows="4" maxlength="1000" required></textarea>
-
-                    <button type="submit" class="btn submit-btn">Submit Inquiry</button>
-                </form>
-                <div id="formMessage" role="status" aria-live="polite"></div>
+        <!-- ============ FINAL CTA ============ -->
+        <section class="final-cta" aria-labelledby="final-title">
+            <div class="container">
+                <div class="final-card" data-reveal>
+                    <div class="final-glow" aria-hidden="true"></div>
+                    <h2 id="final-title">Put your restaurant on <span class="grad">one scan</span>.</h2>
+                    <p>Set up your menu today. Your first month is free.</p>
+                    <a class="btn btn-lg magnetic" href="https://app.qresto.in/signup" rel="noopener">Start free trial
+                        <svg class="ico"><use href="#i-arrow" /></svg></a>
+                </div>
             </div>
         </section>
     </main>
 
-    <!-- Success Popup Modal -->
     <div id="successModal" class="modal" hidden>
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Thank You</h2>
-            </div>
-            <div class="modal-body">
-                <p>Our team will contact you shortly.</p>
-            </div>
-            <div class="modal-footer">
-                <button id="okButton" class="btn modal-btn">OK</button>
-            </div>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-check" aria-hidden="true"><svg class="ico"><use href="#i-check" /></svg></div>
+            <h2 id="modal-title">Thank you</h2>
+            <p>We got your message and will contact you shortly.</p>
+            <button id="okButton" class="btn" type="button">OK</button>
         </div>
     </div>
 
-    <footer id="footer">
-        <div class="container footer-wrap">
-            <div class="footer-brand" id="content">
-                <h3 class="footer-brand-text">QResto</h3>
-                <p>QResto by Kishan Sah & Production</p>
-                <p>&copy; 2026 QResto. All rights reserved.</p>
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="#top"><img src="Graphics/web/logo.webp" width="40" height="40" alt=""><span>QResto</span></a>
+                <p>QR menu, table ordering, kitchen and waiter app for restaurants.</p>
             </div>
-
-            <div class="footer-contact">
+            <div class="footer-col">
+                <h4>Product</h4>
+                <a href="#features">Features</a>
+                <a href="#waiters">Waiter app</a>
+                <a href="#pricing">Pricing</a>
+                <a href="https://app.qresto.in/login" rel="noopener">Log in</a>
+            </div>
+            <div class="footer-col">
                 <h4>Contact</h4>
-                <a href="tel:+917000752987">+91 7000-752-987</a>
-                <a href="mailto:QResto00@gmail.com">QResto00@gmail.com</a>
+                <a href="tel:+917000752987">+91 70007 52987</a>
+                <a href="mailto:support@qresto.in">support@qresto.in</a>
+                <a href="#contact">Book a demo</a>
             </div>
-
-            <div id="impLinks" class="footer-links">
-                <h4>Company</h4>
-                <a href="#whyQResto-Area">About</a>
-                <a href="#products">Pricing</a>
-                <a href="#contact">Contact</a>
-            </div>
-
-            <div class="footer-links">
+            <div class="footer-col">
                 <h4>Legal</h4>
                 <a href="/privacy">Privacy Policy</a>
                 <a href="/terms">Terms of Service</a>
                 <a href="/refund">Refund Policy</a>
             </div>
-
-            <!-- Social links: add real profile URLs, then uncomment
-            <div class="footer-links">
-                <h4>Social</h4>
-                <a href="#">LinkedIn</a>
-                <a href="#">Instagram</a>
-                <a href="#">YouTube</a>
-            </div>
-            -->
         </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 QResto. All rights reserved.</p>
+            <p>QResto by Kishan Sah &amp; Production</p>
+        </div>
+        <div class="footer-word" aria-hidden="true">QResto</div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </body>
 
 </html>
