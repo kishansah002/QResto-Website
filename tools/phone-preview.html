@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Phone preview (dev only)</title>
+<style>body{margin:0;background:#333;display:flex;gap:16px;padding:12px;align-items:flex-start;font:12px system-ui;color:#ddd}
+figure{margin:0}iframe{border:0;background:#000;display:block}figcaption{padding:4px 0}</style></head>
+<body><script>
+// Dev-only helper to view public/index.html at phone widths. Not deployed (outside public/).
+const q = new URLSearchParams(location.search);
+const w = q.get('w') || '360', h = q.get('h') || '760';
+const hashes = (q.get('at') || 'top').split(',');
+hashes.forEach((hs) => {
+  const f = document.createElement('figure');
+  const cap = document.createElement('figcaption'); cap.textContent = w + 'px · #' + hs;
+  const fr = document.createElement('iframe'); fr.width = w; fr.height = h;
+  fr.src = '../public/index.html' + (hs === 'top' ? '' : '#' + hs);
+  f.append(cap, fr); document.body.append(f);
+});
+</script></body></html>
